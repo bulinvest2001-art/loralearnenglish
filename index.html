@@ -1,0 +1,1780 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Игра за деца: английски думи, математика, доктор Лора и 3D зоопарк.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#E6F6FF">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Лора учи английски</title>
+<meta name="claude:search" content="Детска игра за учене на английски думи с български превод. Детето слуша и намира картинки, брои, смята, лекува животни като доктор, казва думи на глас и разглежда 3D зоопарк с анимационни животни. Ярки цветове, големи бутони, сова водач и звездички за награда. English learning game for kids, vocabulary, 3D zoo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E6F6FF; --sky:#BFE6FF; --card:#FFFFFF; --ink:#23306B; --muted:#5B6795;
+  --sun:#FFCF3F; --berry:#FF5C8A; --leaf:#34B873; --grape:#8B6CF0; --hard:#23306B;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131A3B; --sky:#1C2654; --card:#232E63; --ink:#F2F4FF; --muted:#AEB8E6; --hard:#080C22;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#131A3B; --sky:#1C2654; --card:#232E63; --ink:#F2F4FF; --muted:#AEB8E6; --hard:#080C22;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+body{
+  margin:0; min-height:100%; background:var(--bg); color:var(--ink);
+  font-family:"Nunito", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+  font-weight:800; -webkit-tap-highlight-color:transparent; user-select:none;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--grape);outline-offset:4px}
+
+.bar{
+  position:sticky; top:env(safe-area-inset-top,0px); z-index:5;
+  display:flex; align-items:center; justify-content:space-between; gap:12px;
+  padding:12px 16px; background:var(--bg);
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.back{
+  border:3px solid var(--hard); background:var(--card); border-radius:999px;
+  padding:8px 16px; font-size:1.05rem; box-shadow:0 4px 0 var(--hard);
+}
+.back[hidden]{visibility:hidden;display:block}
+.stars{
+  background:var(--sun); color:#23306B; border:3px solid var(--hard); border-radius:999px;
+  padding:6px 16px; font-size:1.3rem; box-shadow:0 4px 0 var(--hard);
+}
+.stars.pop{animation:pop .5s}
+
+main{max-width:760px;margin:0 auto;padding:8px 16px 40px;text-align:center}
+h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;line-height:1.05;margin:4px 0 6px;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;margin:8px 0 4px}
+.sub{color:var(--muted);font-size:1.1rem;margin:0 0 20px}
+
+/* Mascot */
+.owl-wrap{display:flex;align-items:flex-end;justify-content:center;gap:4px;margin:6px 0 10px}
+.owl{font-size:7rem;line-height:1;background:none;border:0;padding:0;animation:bob 2.6s ease-in-out infinite}
+.bubble{
+  position:relative; background:var(--card); border:3px solid var(--hard); border-radius:24px;
+  padding:12px 18px; font-size:1.35rem; margin-bottom:60px; box-shadow:0 4px 0 var(--hard);
+}
+.bubble::after{
+  content:""; position:absolute; left:-14px; bottom:14px; width:20px; height:20px;
+  background:var(--card); border-left:3px solid var(--hard); border-bottom:3px solid var(--hard);
+  transform:rotate(45deg);
+}
+
+/* Big menu buttons */
+.menu{display:grid;gap:16px;max-width:460px;margin:0 auto}
+.big{
+  display:flex; align-items:center; gap:16px; text-align:left;
+  border:3px solid var(--hard); border-radius:28px; padding:16px 22px;
+  font-size:1.5rem; font-weight:900; color:#23306B; box-shadow:0 7px 0 var(--hard);
+  transition:transform .08s, box-shadow .08s;
+}
+.big:active{transform:translateY(5px);box-shadow:0 2px 0 var(--hard)}
+.big .e{font-size:2.6rem}
+.big small{display:block;font-size:.95rem;font-weight:800;opacity:.75}
+.c1{background:var(--sun)} .c2{background:var(--berry)} .c3{background:#7FD8A8} .c4{background:#B9A8FF} .c5{background:#7FD3F5}
+
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:520px;margin:0 auto}
+.cats .big{flex-direction:column;text-align:center;gap:6px;padding:20px 10px}
+.cats .big .e{font-size:3.4rem}
+
+/* Learn cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.card{
+  background:var(--card); border:3px solid var(--hard); border-radius:26px; padding:14px 8px 12px;
+  box-shadow:0 6px 0 var(--hard); display:flex; flex-direction:column; align-items:center; gap:6px;
+  transition:transform .08s, box-shadow .08s;
+}
+.card:active{transform:translateY(4px);box-shadow:0 2px 0 var(--hard)}
+.card .pic{font-size:4rem;line-height:1.1}
+.card .en{font-size:1.45rem;font-weight:900}
+.card .bg{font-size:.95rem;color:var(--muted)}
+.card.said .pic{animation:pop .5s}
+.blob{display:inline-block;width:1.15em;height:1.15em;border-radius:46% 54% 50% 50%/55% 45% 55% 45%;border:3px solid var(--hard);vertical-align:middle}
+
+/* Quiz */
+.dots{display:flex;justify-content:center;gap:8px;margin:4px 0 14px}
+.dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--hard);background:var(--card)}
+.dot.done{background:var(--leaf)}
+.dot.now{background:var(--sun)}
+.listen{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--grape); color:#fff; border:3px solid var(--hard); border-radius:999px;
+  padding:14px 28px; font-size:1.4rem; font-weight:900; box-shadow:0 6px 0 var(--hard); margin:6px 0 22px;
+}
+.listen:active{transform:translateY(4px);box-shadow:0 2px 0 var(--hard)}
+.opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:600px;margin:0 auto}
+.opt{
+  background:var(--card); border:3px solid var(--hard); border-radius:28px; aspect-ratio:1;
+  font-size:clamp(3.4rem,14vw,5.5rem); box-shadow:0 7px 0 var(--hard);
+  display:flex;align-items:center;justify-content:center; position:relative;
+}
+.opt.right{background:#BFF0D3;animation:pop .5s}
+.opt.wrong{animation:shake .45s}
+.hint{min-height:2.2em;font-size:1.4rem;margin-top:18px}
+
+/* Counting */
+.basket{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px;
+  background:var(--sky); border:3px dashed var(--hard); border-radius:30px;
+  padding:18px; max-width:520px; margin:0 auto 18px;
+}
+.thing{background:none;border:0;font-size:3.6rem;line-height:1;padding:4px;position:relative;transition:transform .15s}
+.thing.counted{transform:scale(.88);filter:saturate(.6)}
+.thing .n{
+  position:absolute; right:-4px; top:-6px; background:var(--sun); color:#23306B; border:2px solid var(--hard);
+  border-radius:999px; font-size:1rem; min-width:1.6em; padding:1px 4px;
+}
+.nums .opt{font-size:clamp(3rem,13vw,4.6rem);flex-direction:column}
+.nums .opt small{font-size:1.05rem;color:var(--muted);font-weight:800}
+
+/* Finish */
+.trophy{font-size:8rem;line-height:1;animation:bob 2s ease-in-out infinite}
+.won{font-size:2.4rem;letter-spacing:4px;margin:8px 0 22px;word-break:break-all}
+
+.opts.four{grid-template-columns:repeat(2,minmax(0,1fr));max-width:440px}
+
+/* Doctor */
+.clinic{position:relative;background:var(--sky);border:3px solid var(--hard);border-radius:32px;padding:18px 14px 20px;max-width:560px;margin:0 auto 18px;box-shadow:0 6px 0 var(--hard)}
+.patient{position:relative;display:inline-block;font-size:7.5rem;line-height:1;margin:6px 0 12px}
+.patient .face{display:inline-block;transition:filter .4s}
+.patient.sick .face{filter:saturate(.35);animation:sickwob 1.6s ease-in-out infinite}
+.patient.healed .face{animation:hop3 1.1s ease-in-out}
+.patient .badge{position:absolute;right:-22px;top:-8px;font-size:2.4rem;background:var(--card);border:3px solid var(--hard);border-radius:50%;width:1.7em;height:1.7em;display:flex;align-items:center;justify-content:center;transition:transform .3s, opacity .3s}
+.patient.healed .badge{transform:scale(0);opacity:0}
+.says{background:var(--card);border:3px solid var(--hard);border-radius:22px;padding:10px 16px;font-size:1.4rem;display:inline-block;max-width:100%}
+.says .bgt{display:block;font-size:1rem;color:var(--muted);margin-top:4px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0 0}
+.small-btn{border:3px solid var(--hard);background:var(--card);border-radius:999px;padding:8px 16px;font-size:1.05rem;box-shadow:0 4px 0 var(--hard)}
+.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:600px;margin:0 auto}
+.tool{background:var(--card);border:3px solid var(--hard);border-radius:22px;padding:10px 4px;box-shadow:0 6px 0 var(--hard);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tool .ti{font-size:3rem;line-height:1.1}
+.tool .tl{font-size:1rem;font-weight:900}
+.tool.wrong{animation:shake .45s}
+.tool:disabled{opacity:.4}
+.badge[hidden],.tools[hidden],.row[hidden],.bgt[hidden]{display:none}
+.flying{position:fixed;z-index:60;font-size:3rem;line-height:1;pointer-events:none;transition:transform .7s cubic-bezier(.5,-0.3,.5,1.3)}
+@keyframes sickwob{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@media (max-width:420px){.tools{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Math */
+.eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.eq .grp{font-size:2.6rem;display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;max-width:100%}
+.eq .thing{font-size:2.8rem}
+.eq .sign{font-size:3rem;font-weight:900;color:var(--grape)}
+.eqtext{font-size:clamp(2.2rem,9vw,3.2rem);font-weight:900;margin-top:8px;letter-spacing:2px}
+.thing.gone{opacity:.45;cursor:default}
+.thing.gone::after,.gone-ex::after{content:"✖";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#E53935;font-size:.9em}
+.gone-ex{position:relative;display:inline-block;opacity:.45}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:560px;margin:0 auto}
+.bask{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--sky);border:3px dashed var(--hard);border-radius:28px;padding:16px 8px;font-size:2.4rem;line-height:1.2;word-break:break-all;min-height:150px}
+.bask b{font-size:1.4rem;word-break:normal}.bask small{font-size:1rem;color:var(--muted);word-break:normal}
+.bask.pickable{border-style:solid;box-shadow:0 6px 0 var(--hard)}
+.bask.right{background:#BFF0D3;animation:pop .5s}.bask.wrong{animation:shake .45s}
+.pat{font-size:clamp(2.2rem,9vw,3.4rem);letter-spacing:4px;line-height:1.3;word-break:break-all}
+.pat .q{display:inline-block;min-width:1.2em;border:3px dashed var(--hard);border-radius:14px;background:var(--card);color:var(--grape)}
+.shape svg{width:1em;height:1em;display:block}
+.card .pic.shape svg{width:4rem;height:4rem}
+.opt.shape svg{width:62%;height:62%}
+.teach .owl{font-size:5rem}.teach .bubble{font-size:1.1rem;text-align:left;max-width:440px;margin-bottom:36px}
+.lesson-ex{margin-bottom:14px}.lesson-ex.said{animation:pop .5s}
+
+
+
+/* Doctor upgrade */
+.rank{display:inline-flex;align-items:center;gap:12px;background:var(--card);border:3px solid var(--hard);border-radius:999px;padding:8px 20px 8px 12px;box-shadow:0 4px 0 var(--hard);text-align:left}
+.rank-i{font-size:2.2rem}.rank b{display:block;font-size:1.2rem}.rank small{color:var(--muted);font-size:.9rem}
+.lvl{font-size:.9rem;background:var(--sun);color:#23306B;border:2px solid var(--hard);border-radius:999px;padding:2px 10px;vertical-align:middle}
+.er{overflow:hidden}
+.amb{position:absolute;top:10px;left:0;font-size:3.4rem;animation:ambIn 1.4s ease-out forwards;pointer-events:none}
+.patient.arriving{animation:arrive .6s 1.1s both}
+.patient.leaving .face{animation:leave .9s ease-in forwards}
+.patient .badges{position:absolute;right:-30px;top:-10px;display:flex;flex-direction:column;gap:6px}
+.patient .badges .badge{position:static;transition:transform .35s, opacity .35s}
+.patient .badges .badge.gone{transform:scale(0) rotate(90deg);opacity:0}
+.badges[hidden]{display:none}
+.therm{display:inline-block;margin-top:10px;background:var(--card);border:3px solid #E53935;border-radius:18px;padding:6px 14px;font-size:1.3rem}
+.therm b{color:#E53935;font-size:1.6rem}.therm span{color:var(--muted);font-size:1rem}
+.therm[hidden]{display:none}.therm.pop{animation:pop .5s}
+.tool.used{background:#BFF0D3;opacity:1}
+.card.locked{filter:grayscale(1) brightness(.4);opacity:.5}
+@keyframes ambIn{0%{transform:translateX(560px)}60%{transform:translateX(40px)}75%{transform:translateX(60px);opacity:1}100%{transform:translateX(-120px);opacity:0}}
+@keyframes arrive{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes leave{0%{transform:translateX(0)}20%{transform:translateX(-10px) rotate(-8deg)}100%{transform:translateX(420px) rotate(10deg);opacity:0}}
+
+/* Say it / Sophie says */
+.say-card{margin-bottom:16px;transition:background .3s}
+.say-card.right{background:#BFF0D3;animation:pop .5s}
+.say-pic{font-size:7rem;line-height:1.1;margin:4px 0 10px}
+.say-pic .blob{width:1em;height:1em}
+.cmd-pic{animation:bob 1.6s ease-in-out infinite}
+.say-answer{font-size:clamp(2rem,8vw,2.8rem);font-weight:900;color:var(--grape);margin-top:10px}
+.say-answer[hidden]{display:none}
+.listen:disabled{opacity:.7}
+@media (min-width:700px){ .menu{max-width:680px;grid-template-columns:repeat(2,minmax(0,1fr))} }
+
+/* 3D zoo */
+.zoo{position:relative;height:min(68vh,560px);min-height:320px;border:3px solid var(--hard);border-radius:28px;overflow:hidden;box-shadow:0 6px 0 var(--hard);background:#A8E2FF}
+.zoo canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.zoo-label{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:var(--card);border:3px solid var(--hard);border-radius:999px;padding:6px 16px;font-size:1.25rem;white-space:nowrap;z-index:2;pointer-events:none;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.zoo-label.pop{animation:pop .5s}
+
+/* Walking crocodile */
+.croc-track{position:relative;height:196px;margin:26px 0 0;overflow:hidden;border:3px solid var(--hard);border-radius:30px;box-shadow:0 7px 0 var(--hard);background:#9ADBFF url(img/meadow.webp) 50% 100%/cover}
+.croc-track + .croc-track{margin-top:20px}
+.croc{position:absolute;bottom:0;left:100%;background:none;border:0;padding:0;font-size:4.6rem;line-height:1;animation:walk 14s linear infinite}
+.croc-body{display:inline-block;animation:waddle .45s ease-in-out infinite alternate}
+.croc.snap .croc-body{animation:chomp .7s ease-in-out;transform-origin:50% 100%}
+.croc.snap[data-act="roar"] .croc-body{animation:roar 1.1s ease-in-out}
+.croc.snap[data-act="flip"] .croc-body{animation:flip .9s ease-in-out;transform-origin:50% 50%}
+.croc.snap[data-act="stretch"] .croc-body{animation:stretch 1.2s ease-in-out}
+.croc.snap[data-act="spin"] .croc-body{animation:spin 1.2s ease-in-out;transform-origin:50% 50%}
+.croc.snap[data-act="spray"] .croc-body{animation:spray 1s ease-in-out}
+.croc.snap[data-act="hop"] .croc-body{animation:hop3 1.1s ease-in-out}
+body.quake main{animation:quake .6s ease-in-out}
+@keyframes roar{0%{transform:scale(1)}30%{transform:scale(1.35)}55%{transform:scale(1.28) rotate(-5deg)}80%{transform:scale(1.33) rotate(5deg)}100%{transform:scale(1)}}
+@keyframes flip{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-55px) rotate(-180deg)}100%{transform:translateY(0) rotate(-360deg)}}
+@keyframes stretch{0%,100%{transform:scaleY(1)}35%,70%{transform:scaleY(1.32)}}
+@keyframes spin{0%{transform:rotate(0) scale(1)}50%{transform:rotate(360deg) scale(.5)}100%{transform:rotate(720deg) scale(1)}}
+@keyframes spray{0%,100%{transform:rotate(0) scale(1)}30%,70%{transform:rotate(-15deg) scale(1.2)}}
+@keyframes hop3{0%,33%,66%,100%{transform:translateY(0)}16%,50%,83%{transform:translateY(-55px)}}
+@keyframes quake{0%,100%{transform:translate(0,0)}20%{transform:translate(-6px,3px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(4px,-2px)}}
+.croc-say{position:absolute;z-index:1;bottom:142px;color:var(--ink);left:50%;transform:translateX(-50%);background:var(--card);border:3px solid var(--hard);border-radius:16px;padding:4px 10px;font-size:1rem;white-space:nowrap;opacity:0;transition:opacity .2s}
+.croc.snap .croc-say{opacity:1}
+/* 3D pictures rendered in Blender (img/) */
+.hero{background:#9ADBFF url(img/meadow.webp) 50% 100%/cover;border:3px solid var(--hard);border-radius:30px;box-shadow:0 7px 0 var(--hard);padding:16px 12px 0;margin:2px 0 20px;overflow:hidden}
+.hero h1{color:#23306B;text-shadow:0 2px 0 #fff,0 0 14px rgba(255,255,255,.75)}
+.hero .owl-wrap{margin:0}
+.owl{position:relative}
+.owl::after{content:"";position:absolute;left:24%;right:24%;bottom:3%;height:9%;border-radius:50%;background:rgba(20,50,30,.28);filter:blur(4px);z-index:-1}
+.owl-wrap{isolation:isolate}
+.o3{display:block;width:1.55em;height:1.55em;background:url(img/owl.webp) 0 0/300% 100% no-repeat;animation:blink3 4.6s step-end infinite}
+.owl.wave .o3{animation:none;background-position:100% 0}
+@keyframes blink3{0%{background-position:0 0}93%{background-position:50% 0}97%{background-position:0 0}}
+.big{background-image:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08) 46%,rgba(35,48,107,.1))!important;box-shadow:0 7px 0 var(--hard),0 14px 18px rgba(35,48,107,.18),inset 0 3px 0 rgba(255,255,255,.6)}
+.big .i3{flex:none;width:4.9rem;height:4.9rem;margin:-6px 0;font-size:1rem;background:url(img/icons.webp) 0 0/400% 200% no-repeat;filter:drop-shadow(0 5px 4px rgba(35,48,107,.3));transition:transform .15s}
+.big:hover .i3{transform:scale(1.08) rotate(-4deg)}
+.w3{display:block;width:140px;height:140px;background:url(img/walkers.webp) 0 0/400% 700% no-repeat;filter:drop-shadow(0 5px 3px rgba(20,50,30,.35));animation:step3 .72s steps(4) infinite}
+@keyframes step3{from{background-position-x:0}to{background-position-x:133.333%}}
+@media (prefers-reduced-motion:reduce){.o3,.w3{animation:none}}
+@keyframes walk{from{left:100%}to{left:-180px}}
+@keyframes waddle{from{transform:translateY(0) rotate(-1.5deg)}to{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes chomp{0%,100%{transform:scale(1)}25%{transform:scale(1.25) rotate(-10deg)}50%{transform:scale(1.1) rotate(8deg)}75%{transform:scale(1.25) rotate(-6deg)}}
+
+.burst{position:fixed;pointer-events:none;font-size:2rem;z-index:50;animation:fly 1s ease-out forwards}
+
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-7px)}80%{transform:translateX(7px)}}
+@keyframes fly{to{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none !important;transition:none !important}
+}
+@media (max-width:420px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .owl{font-size:5.5rem}
+  .bubble{font-size:1.15rem;margin-bottom:44px}
+}
+</style>
+</head>
+<body>
+<header class="bar">
+  <button class="back" id="back" hidden aria-label="Назад">⬅ Назад</button>
+  <div class="stars" id="stars" aria-live="polite">⭐ 0</div>
+</header>
+<main id="app"></main>
+
+<script>
+const CATS = {
+  animals:{name:'Животни', icon:'🐶', cls:'c1', items:[
+    ['🐱','cat','котка'],['🐶','dog','куче'],['🐮','cow','крава'],['🐷','pig','прасе'],
+    ['🦆','duck','патица'],['🐟','fish','риба'],['🦁','lion','лъв'],['🐸','frog','жаба'],
+    ['🐰','rabbit','заек'],['🐘','elephant','слон'],['🐴','horse','кон'],['🐦','bird','птица'],
+    ['🐊','crocodile','крокодил'],['🐒','monkey','маймуна'],['🦒','giraffe','жираф'],['🐢','turtle','костенурка'],
+    ['🐯','tiger','тигър'],['🦓','zebra','зебра'],['🐭','mouse','мишка'],['🦉','owl','сова'],
+    ['🐺','wolf','вълк'],['🦊','fox','лисица'],['🐑','sheep','овца'],['🐔','chicken','кокошка'],
+    ['🦋','butterfly','пеперуда'],['🐻','bear','мечка'],['🐍','snake','змия'],['🐹','hamster','хамстер'],
+    ['🐼','panda','панда'],['🐝','bee','пчела'],['🐌','snail','охлюв'],['🐞','ladybug','калинка']]},
+  fruits:{name:'Плодове', icon:'🍓', cls:'c2', items:[
+    ['🍎','apple','ябълка'],['🍌','banana','банан'],['🍓','strawberry','ягода'],['🍇','grapes','грозде'],
+    ['🍉','watermelon','диня'],['🍒','cherries','череши'],['🍐','pear','круша'],['🍋','lemon','лимон']]},
+  colors:{name:'Цветове', icon:'🎨', cls:'c3', color:true, verb:true, items:[
+    ['#E53935','red','червено'],['#1E88E5','blue','синьо'],['#43A047','green','зелено'],['#FDD835','yellow','жълто'],
+    ['#F48FB1','pink','розово'],['#8E24AA','purple','лилаво'],['#FB8C00','orange','оранжево'],['#212121','black','черно'],
+    ['#FFFFFF','white','бяло'],['#6D4C41','brown','кафяво']]},
+  things:{name:'Около мен', icon:'🏠', cls:'c4', items:[
+    ['☀️','sun','слънце'],['🏠','house','къща'],['🚗','car','кола'],['⚽','ball','топка'],
+    ['📚','book','книга'],['🌳','tree','дърво'],['🌙','moon','луна'],['⭐','star','звезда'],
+    ['🌸','flower','цвете'],['🎂','cake','торта']]},
+  body:{name:'Тялото', icon:'👀', cls:'c1', items:[
+    ['👀','eyes','очи'],['👂','ear','ухо'],['👃','nose','нос'],['👄','mouth','уста'],
+    ['✋','hand','ръка'],['🦶','foot','стъпало'],['🦷','tooth','зъб'],['💪','arm','ръка (мускул)'],
+    ['🦵','leg','крак'],['👅','tongue','език']]},
+  actions:{name:'Действия', icon:'🏃', cls:'c2', verb:true, items:[
+    ['🏃','run','тичам'],['🏊','swim','плувам'],['😴','sleep','спя'],['💃','dance','танцувам'],
+    ['🎤','sing','пея'],['🍽️','eat','ям'],['📖','read','чета'],['🧗','climb','катеря се'],
+    ['😭','cry','плача'],['😂','laugh','смея се']]},
+  food:{name:'Храна', icon:'🍕', cls:'c3', items:[
+    ['🍞','bread','хляб'],['🥛','milk','мляко'],['🧀','cheese','сирене'],['🥚','egg','яйце'],
+    ['🍕','pizza','пица'],['🍦','ice cream','сладолед'],['🍪','cookie','бисквитка'],['💧','water','вода'],
+    ['🧃','juice','сок'],['🍲','soup','супа'],['🍫','chocolate','шоколад'],['🍯','honey','мед']]},
+  vegetables:{name:'Зеленчуци', icon:'🥕', cls:'c4', items:[
+    ['🥕','carrot','морков'],['🍅','tomato','домат'],['🥔','potato','картоф'],['🌽','corn','царевица'],
+    ['🥒','cucumber','краставица'],['🥦','broccoli','броколи'],['🧅','onion','лук'],['🍄','mushroom','гъба'],['🧄','garlic','чесън']]},
+  clothes:{name:'Дрехи', icon:'👗', cls:'c5', items:[
+    ['🎩','hat','шапка'],['👕','T-shirt','тениска'],['👗','dress','рокля'],['👖','pants','панталони'],
+    ['👟','shoes','обувки'],['🧦','socks','чорапи'],['🧥','jacket','яке'],['🧤','gloves','ръкавици'],
+    ['🧣','scarf','шал'],['👓','glasses','очила']]},
+  family:{name:'Семейство', icon:'👪', cls:'c1', items:[
+    ['👩','mom','мама'],['👨','dad','татко'],['👶','baby','бебе'],['👧','sister','сестра'],
+    ['👦','brother','брат'],['👵','grandma','баба'],['👴','grandpa','дядо'],['👫','friends','приятели']]},
+  transport:{name:'Превозни средства', icon:'🚌', cls:'c2', items:[
+    ['🚌','bus','автобус'],['🚆','train','влак'],['✈️','plane','самолет'],['⛵','boat','лодка'],
+    ['🚲','bike','колело'],['🚚','truck','камион'],['🚁','helicopter','хеликоптер'],['🚀','rocket','ракета'],
+    ['🚑','ambulance','линейка'],['🚒','fire truck','пожарна']]},
+  weather:{name:'Времето', icon:'🌦️', cls:'c3', verb:true, items:[
+    ['☀️','sunny','слънчево'],['🌧️','rain','дъжд'],['❄️','snow','сняг'],['☁️','cloud','облак'],
+    ['🌈','rainbow','дъга'],['⚡','lightning','светкавица'],['🌬️','wind','вятър'],['⛄','snowman','снежен човек']]},
+  feelings:{name:'Чувства', icon:'😊', cls:'c4', verb:true, items:[
+    ['😊','happy','щастлива'],['😢','sad','тъжна'],['😠','angry','ядосана'],['😨','scared','уплашена'],
+    ['😴','sleepy','сънлива'],['😮','surprised','изненадана'],['🤪','silly','палава'],['🤒','sick','болна']]},
+  sea:{name:'Морето', icon:'🐳', cls:'c5', items:[
+    ['🐳','whale','кит'],['🐬','dolphin','делфин'],['🦈','shark','акула'],['🐙','octopus','октопод'],
+    ['🦀','crab','рак'],['🐧','penguin','пингвин'],['🦐','shrimp','скарида'],['🐠','fish','рибка'],['🐚','shell','мида'],
+    ['🌊','wave','вълна'],['🪸','coral','корал'],['🏖️','beach','плаж'],['⚓','anchor','котва'],['🦭','seal','тюлен'],['🪼','jellyfish','медуза']]},
+  christmas:{name:'Коледа', icon:'🎄', cls:'c2', verb:true, items:[
+    ['🎄','Christmas tree','коледна елха'],['🎅','Santa Claus','Дядо Коледа'],['🧝','elf','джудже'],['🎁','present','подарък'],
+    ['🦌','reindeer','елен'],['⛄','snowman','снежен човек'],['🔔','bell','камбанка'],['🍬','candy cane','захарно бастунче'],
+    ['🍪','gingerbread man','джинджифилово човече'],['🧦','stocking','коледно чорапче'],['🔮','ornament','играчка за елха'],
+    ['❄️','snowflake','снежинка'],['🕯️','candle','свещ'],['🛷','sleigh','шейна'],['🎉','Merry Christmas','Весела Коледа']]},
+  kitchen:{name:'Кухнята', icon:'🍳', cls:'c3', items:[
+    ['🥄','spoon','лъжица'],['🍴','fork','вилица'],['🔪','knife','нож'],['🍳','pan','тиган'],
+    ['🍽️','plate','чиния'],['☕','cup','чаша'],['🥣','bowl','купа'],['🫖','teapot','чайник'],
+    ['🧂','salt','сол'],['🧑‍🍳','cook','готвач'],['🍪','cookie','бисквитка'],['🧈','butter','масло']]},
+  school:{name:'Училище', icon:'🎒', cls:'c4', items:[
+    ['👩‍🏫','teacher','учителка'],['🏫','school','училище'],['🎒','backpack','раница'],['✏️','pencil','молив'],
+    ['🖍️','crayon','пастел'],['✂️','scissors','ножица'],['📏','ruler','линийка'],['📓','notebook','тетрадка'],
+    ['🪑','chair','стол'],['🎨','paint','боя'],['🧩','puzzle','пъзел'],['🃏','cards','карти']]},
+  hospital:{name:'Болница', icon:'🏥', cls:'c2', items:[
+    ['🧑‍⚕️','doctor','доктор'],['👩‍⚕️','nurse','медицинска сестра'],['🏥','hospital','болница'],['🚑','ambulance','линейка'],
+    ['💊','medicine','лекарство'],['🩹','bandage','бинт'],['🌡️','thermometer','термометър'],['🩺','stethoscope','слушалка'],
+    ['🧻','tissue','кърпичка'],['🩻','X-ray','рентген'],['🤒','fever','температура'],['🤧','cold','настинка']]},
+  phrases:{name:'Да поговорим', icon:'👋', cls:'c5', verb:true, items:[
+    ['👋','hello','здравей'],['🚶‍♀️','goodbye','довиждане'],['🙏','thank you','благодаря'],['🥺','please','моля'],
+    ['😔','sorry','извинявай'],['🌅','good morning','добро утро'],['🌙','good night','лека нощ'],['😊',"I'm fine",'добре съм'],
+    ['❓','how are you','как си'],['❤️','I love you','обичам те'],['✅','yes','да'],['❌','no','не']]}
+};
+const WALKERS = [
+  {dur:22, list:[
+    ['🦁','ROAR!',"ROAR! I'm a lion! I'm the king!",'Лъв','roar','Р-р-р! Аз съм лъв! Аз съм царят!'],
+    ['🐒','Oo-oo, aa-aa!',"Oo oo, aa aa! I'm a monkey! I love bananas!",'Маймуна','flip','Аз съм маймунка! Обичам банани!'],
+    ['🦒','I’m tall!',"I'm a giraffe! Look, I'm very, very tall!",'Жираф','stretch','Аз съм жираф! Виж, много съм висок!'],
+    ['🐢','Wheee!',"I'm a turtle! Wheee! I'm spinning!",'Костенурка','spin','Аз съм костенурка! Въртя се!']]},
+  {dur:16, list:[
+    ['🐊','Snap, snap!',"Snap, snap! I'm a crocodile! Yummy fish!",'Крокодил','chomp','Аз съм крокодил! Вкусна рибка!'],
+    ['🐘','Splash!',"Toot toot! I'm an elephant! Splash!",'Слон','spray','Аз съм слон! Плис-плас!'],
+    ['🐇','Hop, hop!',"Hop, hop, hop! I'm a rabbit! I love carrots!",'Заек','hop','Аз съм зайче! Обичам моркови!']]}
+];
+const PARTS = {
+  roar:['💥','⭐','👑','💥'], flip:['🍌','🍌','✨'], stretch:['🌿','🍃','☁️'],
+  spin:['🌀','⭐','✨'], chomp:['🐟','🐠','💧'], spray:['💦','💧','🌈'], hop:['🥕','🥕','🌼']
+};
+const PATIENTS = [['🐶','a dog','куче'],['🐱','a cat','котка'],['🐰','a rabbit','зайче'],['🦁','a lion','лъв'],['🐘','an elephant','слон'],
+  ['🐒','a monkey','маймунка'],['🦒','a giraffe','жираф'],['🐊','a crocodile','крокодил'],['🐷','a pig','прасенце'],['🐻','a bear','мечо'],
+  ['🐯','a tiger','тигър'],['🐼','a panda','панда'],['🦊','a fox','лисица'],['🐺','a wolf','вълк'],['🦉','an owl','сова'],
+  ['🐧','a penguin','пингвин'],['🐑','a sheep','овчица'],['🐭','a mouse','мишка'],['🐹','a hamster','хамстер'],['🐮','a cow','крава'],
+  ['🐴','a horse','кон'],['🐸','a frog','жабка'],['🐔','a chicken','кокошка'],['🦆','a duck','патенце'],['🐨','a koala','коала'],
+  ['🦄','a unicorn','еднорог'],['🦖','a dinosaur','динозавър'],['🐙','an octopus','октопод']];
+const PROBLEMS = [
+  {icon:'🦵', en:'Ouch! My leg hurts!', bg:'Ох! Боли ме кракът!', cure:'bandage'},
+  {icon:'🤒', en:"I'm sick. I feel hot!", bg:'Болен съм. Горещо ми е!', cure:'medicine', therm:true},
+  {icon:'🦷', en:'My tooth hurts!', bg:'Боли ме зъбът!', cure:'toothbrush'},
+  {icon:'🥶', en:"Brrr! I'm cold!", bg:'Бррр! Студено ми е!', cure:'scarf'},
+  {icon:'🍽️', en:"I'm very hungry!", bg:'Много съм гладен!', cure:'food'},
+  {icon:'😢', en:"I'm sad. I need a friend.", bg:'Тъжен съм. Трябва ми приятел.', cure:'hug'},
+  {icon:'🥱', en:"I'm tired. I want to sleep.", bg:'Уморен съм. Искам да спя.', cure:'bed'},
+  {icon:'😷', en:'Cough, cough! I have a cough.', bg:'Кха-кха! Кашлям.', cure:'honey'},
+  {icon:'🥵', en:"I'm thirsty!", bg:'Жаден съм!', cure:'water'},
+  {icon:'💩', en:"Oh no! I'm very dirty!", bg:'Ох! Много съм мръсен!', cure:'bath'},
+  {icon:'😨', en:"I'm scared of the dark!", bg:'Страх ме е от тъмното!', cure:'teddy'},
+  {icon:'😎', en:'The sun is too bright! My eyes hurt.', bg:'Слънцето е много силно! Болят ме очите.', cure:'sunglasses'},
+  {icon:'🌧️', en:"It's raining! I'm wet!", bg:'Вали дъжд! Мокър съм!', cure:'umbrella'},
+  {icon:'🤧', en:'Achoo! I have a runny nose.', bg:'Апчих! Тече ми носът.', cure:'tissue'},
+  {icon:'😐', en:"I'm bored. I want to play!", bg:'Скучно ми е. Искам да играя!', cure:'ball'}
+];
+const TOOLS = {
+  bandage:['🩹','bandage','бинт'], medicine:['💊','medicine','лекарство'], toothbrush:['🪥','toothbrush','четка за зъби'],
+  scarf:['🧣','scarf','шал'], food:['🍲','food','храна'], hug:['🤗','hug','прегръдка'], bed:['🛏️','bed','легло'],
+  honey:['🍯','honey','мед'], water:['💧','water','вода'], bath:['🛁','bath','вана'], teddy:['🧸','teddy bear','мече'],
+  sunglasses:['🕶️','sunglasses','слънчеви очила'], umbrella:['☂️','umbrella','чадър'], tissue:['🧻','tissue','кърпичка'], ball:['⚽','ball','топка']
+};
+const NUMS = [['one','едно'],['two','две'],['three','три'],['four','четири'],['five','пет'],['six','шест'],['seven','седем'],['eight','осем'],['nine','девет'],['ten','десет']];
+const COUNT_THINGS = ['🍎','🐥','🎈','⭐','🍓','🐟','🌸','🧸','🍪','🦋'];
+const PRAISE = ['Great job!','Super!','Well done!','Amazing!','Yes! Good girl!','Fantastic!'];
+const PRAISE_BG = ['Браво, Лора!','Супер!','Отлично!','Ти си звезда!','Страхотно!'];
+
+const app = document.getElementById('app');
+const backBtn = document.getElementById('back');
+const starsEl = document.getElementById('stars');
+let stars = 0, state = {}, voice = null, timer = null;
+
+try { stars = parseInt(localStorage.getItem('lora-stars') || '0', 10) || 0; } catch(e) {}
+showStars();
+
+/* ---------- Speech ---------- */
+let bgVoice = null, voicesLoaded = false;
+/* Soft female voices, gentlest first; which of them exist depends on the device and browser */
+const SOFT_EN = ['jenny','aria','ava','emma','michelle','samantha','allison','serena','sonia','libby','google us english','google uk english female','zira','female'];
+const SOFT_BG = ['kalina','калина','daria','google','female'];
+const SOFT = {rate:0.7, pitch:0.95, volume:0.75};
+/* "!" makes the voices bark, so they get a calm full stop instead; the text on screen keeps its "!" */
+const calm = t => t.replace(/ROAR/g, 'Roar').replace(/!+/g, '.');
+function softest(list, names){
+  const score = x => {
+    const n = x.name.toLowerCase(), i = names.findIndex(k => (' ' + n).includes(' ' + k));
+    return (i < 0 ? 100 : i) - (/natural|enhanced|premium|neural/.test(n) ? 50 : 0) + (/^en[-_](US|GB)|^bg/i.test(x.lang) ? 0 : 200);
+  };
+  return list.slice().sort((a, b) => score(a) - score(b))[0] || null;
+}
+function pickVoice(){
+  try{
+    const v = speechSynthesis.getVoices();
+    voicesLoaded = v.length > 0;
+    voice = softest(v.filter(x => /^en/i.test(x.lang)), SOFT_EN);
+    bgVoice = softest(v.filter(x => /^bg/i.test(x.lang)), SOFT_BG);
+  }catch(e){}
+}
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+/* The Claude voice the family chose by ear (tts capability); where it is not offered, the softest woman's voice of the device */
+const CLAUDE_VOICE = 'rounded';
+let tts = null, ttsBg = true, ttsPause = 0, speakNo = 0;
+(async () => {
+  try{
+    const t = window.claude && claude.use ? await claude.use('tts') : null;
+    if (!t) return;
+    /* where the platform needs its own sound button (phones, Safari, Firefox) the device voice speaks instead */
+    if (t.soundButton && await t.soundButton(backBtn).catch(() => false)){ t.soundButton(null).catch(() => {}); return; }
+    const langs = t.languages ? await t.languages().catch(() => null) : null;
+    ttsBg = !langs || langs.includes('bg');
+    tts = t;
+  }catch(e){}
+})();
+/* Recorded voice clips (audio-en.json, audio-bg.json) play through Web Audio, so the game talks even where
+   the phone has no speech engine of its own (Android in-app browsers) or the Claude voice needs a sound button */
+const clipKey = t => t.toLowerCase().replace(/[“”"]/g, '').replace(/[’]/g, "'").replace(/[\s.!?…,:;]+$/g, '').replace(/^[\s,]+/, '').replace(/\s+/g, ' ').trim();
+function splitSentences(t){
+  return String(t).replace(/: /g, ':\n').replace(/([.!?…])\s+/g, '$1\n').split('\n').map(x => x.trim()).filter(x => x && clipKey(x));
+}
+const CLIPS = {en:null, bg:null}, DECODED = new Map();
+let actx = null, clipsLoading = null, curSrc = null;
+function loadClips(){
+  if (clipsLoading) return clipsLoading;
+  const PARTS = {"en": 2, "bg": 3};
+  const part = (lang, i) => fetch(`audio-${lang}-${i}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+  const get = lang => Promise.all(Array.from({length:PARTS[lang]}, (_, i) => part(lang, i + 1))).then(js => { CLIPS[lang] = Object.assign({}, ...js); });
+  return (clipsLoading = Promise.all([get('en'), get('bg')]));
+}
+function unlockAudio(){
+  try{
+    if (!actx){ const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return; actx = new AC(); }
+    if (actx.state === 'suspended') actx.resume();
+    const b = actx.createBuffer(1, 1, 22050), s = actx.createBufferSource();
+    s.buffer = b; s.connect(actx.destination); s.start(0);
+  }catch(e){}
+}
+['pointerdown','touchstart','keydown','click'].forEach(ev => window.addEventListener(ev, () => { unlockAudio(); loadClips(); }, {capture:true, passive:true}));
+loadClips();
+function decodeClip(lang, key){
+  const id = lang + '|' + key;
+  if (DECODED.has(id)) return DECODED.get(id);
+  const b64 = CLIPS[lang] && CLIPS[lang][key];
+  if (!b64 || !actx) return null;
+  const bin = atob(b64), u = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
+  const p = new Promise((res, rej) => {
+    try { const r = actx.decodeAudioData(u.buffer, res, rej); if (r && r.then) r.then(res, rej); } catch(e){ rej(e); }
+  }).catch(() => { DECODED.delete(id); return null; });
+  DECODED.set(id, p);
+  return p;
+}
+function stopClip(){ try { if (curSrc) curSrc.stop(); } catch(e){} curSrc = null; }
+function playBuffer(buf){
+  return new Promise(res => {
+    try{
+      if (actx.state === 'suspended') actx.resume();
+      const s = actx.createBufferSource(); s.buffer = buf; s.connect(actx.destination);
+      s.onended = () => { if (curSrc === s) curSrc = null; res(); };
+      curSrc = s; s.start(0);
+      setTimeout(res, buf.duration * 1000 + 400);
+    }catch(e){ res(); }
+  });
+}
+function deviceSay(text, lang){
+  return new Promise(res => {
+    if (!('speechSynthesis' in window) || (lang === 'bg' && !bgVoice && voicesLoaded)) return res();
+    try{
+      const u = new SpeechSynthesisUtterance(calm(text));
+      if (lang === 'en'){ u.lang = 'en-US'; if (voice) u.voice = voice; Object.assign(u, SOFT); }
+      else { u.lang = 'bg-BG'; if (bgVoice) u.voice = bgVoice; Object.assign(u, SOFT, {rate:0.8}); }
+      let done = false; const fin = () => { if (!done){ done = true; res(); } };
+      u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + text.length * 120);
+      speechSynthesis.speak(u);
+    }catch(e){ res(); }
+  });
+}
+/* Sophie waves her wing when she is tapped */
+document.addEventListener('click', e => {
+  const o = e.target.closest && e.target.closest('.owl');
+  if (!o) return;
+  o.classList.add('wave'); clearTimeout(o.waving); o.waving = setTimeout(() => o.classList.remove('wave'), 1500);
+}, true);
+function hush(){
+  speakNo++;
+  stopClip();
+  try{ speechSynthesis.cancel(); }catch(e){}
+  if (tts) tts.stop().catch(() => {});
+}
+/* English first, then the Bulgarian translation */
+function speak(text, bg){
+  const no = ++speakNo;
+  stopClip();
+  if (!tts || Date.now() < ttsPause) return browserSpeak(text, bg);
+  try{ speechSynthesis.cancel(); }catch(e){}
+  const lines = [];
+  if (text) lines.push({text:calm(text), voice:CLAUDE_VOICE, language:'en', rate:0.8});
+  if (bg && ttsBg) lines.push({text:calm(bg), voice:CLAUDE_VOICE, language:'bg', rate:0.85, gapBeforeMs:250});
+  const bgAfter = bg && !ttsBg ? bg : null;
+  if (!lines.length) return browserSpeak(null, bg);
+  tts.speak(lines).then(() => { if (bgAfter && no === speakNo) browserSpeak(null, bgAfter); }, err => {
+    if (err && ['rate_limited','unavailable','upstream_error'].includes(err.code)){
+      ttsPause = Date.now() + (err.retryAfterMs || 30000);
+      if (no === speakNo) browserSpeak(text, bg);
+    }
+  });
+}
+function browserSpeak(text, bg){
+  try{ speechSynthesis.cancel(); }catch(e){}
+  stopClip();
+  const no = speakNo, segs = [];
+  if (text) splitSentences(text).forEach(t => segs.push(['en', t]));
+  if (bg) splitSentences(bg).forEach(t => segs.push(['bg', t]));
+  if (!segs.length) return;
+  (async () => {
+    try { await Promise.race([loadClips(), new Promise(r => setTimeout(r, 2500))]); } catch(e){}
+    if (!actx) unlockAudio();
+    const jobs = segs.map(([lang, t]) => ({lang, t, p: (lang === 'bg' && bgVoice) ? null : decodeClip(lang, clipKey(t))}));
+    for (const j of jobs){
+      if (no !== speakNo) return;
+      const buf = j.p ? await j.p : null;
+      if (no !== speakNo) return;
+      if (buf) await playBuffer(buf);
+      else { if (window.__missing) window.__missing.add(j.lang + '|' + clipKey(j.t)); await deviceSay(j.t, j.lang); }
+    }
+  })();
+}
+/* ---------- Helpers ---------- */
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const PLURAL = new Set(['eyes','grapes','cherries','pants','shoes','socks','gloves','glasses','friends','scissors','cards']);
+const askFor = (it, cat) => cat.verb ? `Find ${it[1]}!` : `Where ${PLURAL.has(it[1]) ? 'are' : 'is'} the ${it[1]}?`;
+function pic(item, cat){ return cat.color ? `<span class="blob" style="background:${item[0]}"></span>` : item[0]; }
+function showStars(){ starsEl.textContent = '⭐ ' + stars; }
+function addStar(){
+  stars++; showStars();
+  starsEl.classList.remove('pop'); void starsEl.offsetWidth; starsEl.classList.add('pop');
+  try { localStorage.setItem('lora-stars', String(stars)); } catch(e) {}
+}
+function burst(el, extra){
+  const r = el.getBoundingClientRect();
+  const cx = r.left + r.width/2, cy = r.top + r.height/2;
+  const bits = extra || ['⭐','✨','🎉','💖','🌟'];
+  for (let i=0;i<12;i++){
+    const s = document.createElement('span');
+    s.className = 'burst'; s.textContent = pick(bits);
+    const ang = Math.random()*Math.PI*2, dist = 80 + Math.random()*90;
+    s.style.left = cx + 'px'; s.style.top = cy + 'px';
+    s.style.setProperty('--dx', Math.cos(ang)*dist + 'px');
+    s.style.setProperty('--dy', Math.sin(ang)*dist + 'px');
+    s.style.setProperty('--r', (Math.random()*360) + 'deg');
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 1000);
+  }
+}
+let cleanup = null;
+function go(fn){ clearTimeout(timer); if (cleanup){ try{ cleanup(); }catch(e){} cleanup = null; } fn(); window.scrollTo(0,0); }
+
+/* ---------- Screens ---------- */
+function home(){
+  state = {screen:'home'}; backBtn.hidden = true;
+  app.innerHTML = `
+    <div class="hero"><h1>Лора учи английски</h1>
+    <div class="owl-wrap">
+      <button class="owl" id="owl" aria-label="Сова Софи казва здравей"><span class="o3"></span></button>
+      <div class="bubble">Hello, Лора!</div>
+    </div></div>
+    <p class="sub">Докосни совичката Софи, за да те поздрави!</p>
+    <div class="menu">
+      <button class="big c1" data-go="learn"><span class="e i3" style="background-position:0% 0%"></span><span>Учи думи<small>Докосни и чуй</small></span></button>
+      <button class="big c2" data-go="quiz"><span class="e i3" style="background-position:33.33% 0%"></span><span>Чуй и намери<small>Коя е картинката?</small></span></button>
+      <button class="big c3" data-go="count"><span class="e i3" style="background-position:66.67% 0%"></span><span>Брой с мен<small>One, two, three…</small></span></button>
+      <button class="big c4" data-go="doctor"><span class="e i3" style="background-position:100% 0%"></span><span>Доктор Лора<small>Излекувай животните</small></span></button>
+      <button class="big c5" data-go="zoo"><span class="e i3" style="background-position:0% 100%"></span><span>3D зоопарк<small>Животни в 3D</small></span></button>
+      <button class="big c3" data-go="math"><span class="e i3" style="background-position:33.33% 100%"></span><span>Математика<small>Уроци и задачки</small></span></button>
+      <button class="big c1" data-go="say"><span class="e i3" style="background-position:66.67% 100%"></span><span>Кажи на английски<small>Софи пита, ти отговаряш</small></span></button>
+      <button class="big c2" data-go="sophie"><span class="e i3" style="background-position:100% 100%"></span><span>Софи казва<small>Jump! Clap! Turn around!</small></span></button>
+    </div>
+    ${WALKERS.map((lane, ln) => `<div class="croc-track">${lane.list.map((w,i) =>
+      `<button class="croc" data-act="${w[4]}" data-speak="${w[2]}" data-bg="${w[5]}" aria-label="${w[3]}" style="animation-duration:${lane.dur}s;animation-delay:-${(i*lane.dur/lane.list.length).toFixed(1)}s"><span class="croc-say">${w[1]}</span><span class="croc-body"><span class="w3" style="background-position-y:${((ln*4 + i)*100/6).toFixed(2)}%"></span></span></button>`
+    ).join('')}</div>`).join('')}`;
+  app.querySelectorAll('.croc').forEach(c => c.onclick = () => {
+    speak(c.dataset.speak, c.dataset.bg);
+    c.classList.remove('snap'); void c.offsetWidth; c.classList.add('snap');
+    burst(c, PARTS[c.dataset.act]);
+    if (c.dataset.act === 'roar'){
+      document.body.classList.remove('quake'); void document.body.offsetWidth;
+      document.body.classList.add('quake');
+      setTimeout(() => document.body.classList.remove('quake'), 700);
+    }
+    setTimeout(() => c.classList.remove('snap'), 1400);
+  });
+  document.getElementById('owl').onclick = () => speak("Hello, Lora! Let's play!", 'Здравей, Лора! Хайде да играем!');
+  app.querySelectorAll('[data-go]').forEach(b => b.onclick = () => {
+    const m = b.dataset.go;
+    go(m === 'count' ? startCount : m === 'doctor' ? doctorHub : m === 'zoo' ? startZoo : m === 'math' ? mathMenu : m === 'sophie' ? startSophie : () => chooseCat(m));
+  });
+}
+
+function chooseCat(mode){
+  state = {screen:'cats', mode}; backBtn.hidden = false;
+  app.innerHTML = `
+    <h2>${mode === 'learn' ? 'Какво ще учим?' : mode === 'say' ? 'Какво ще казваме?' : 'Какво ще търсим?'}</h2>
+    <p class="sub">Избери картинка</p>
+    <div class="cats">
+      ${Object.entries(CATS).map(([k,c]) => `<button class="big ${c.cls}" data-cat="${k}"><span class="e">${c.icon}</span>${c.name}</button>`).join('')}
+    </div>`;
+  app.querySelectorAll('[data-cat]').forEach(b => b.onclick = () =>
+    go(() => mode === 'learn' ? learn(b.dataset.cat) : mode === 'say' ? startSay(b.dataset.cat) : startQuiz(b.dataset.cat)));
+}
+
+function learn(key){
+  const cat = CATS[key];
+  state = {screen:'learn', mode:'learn'}; backBtn.hidden = false;
+  app.innerHTML = `
+    <h2>${cat.icon} ${cat.name}</h2>
+    <p class="sub">Докосни картинка, за да чуеш думата</p>
+    <div class="grid">
+      ${cat.items.map((it,i) => `
+        <button class="card" data-i="${i}" aria-label="${it[1]}">
+          <span class="pic">${pic(it,cat)}</span>
+          <span class="en">${it[1]}</span>
+          <span class="bg">${it[2]}</span>
+        </button>`).join('')}
+    </div>
+    <div style="margin-top:26px">
+      <button class="big c2" id="toQuiz" style="margin:0 auto"><span class="e">👂</span><span>Сега ме изпитай!<small>Чуй и намери</small></span></button>
+    </div>`;
+  app.querySelectorAll('.card').forEach(b => b.onclick = () => {
+    speak(cat.items[b.dataset.i][1], cat.items[b.dataset.i][2]);
+    b.classList.remove('said'); void b.offsetWidth; b.classList.add('said');
+  });
+  document.getElementById('toQuiz').onclick = () => go(() => startQuiz(key));
+}
+
+/* ---------- Quiz: listen and find ---------- */
+function dots(round, total){
+  return `<div class="dots">${Array.from({length:total},(_,i)=>`<span class="dot ${i<round?'done':i===round?'now':''}"></span>`).join('')}</div>`;
+}
+function startQuiz(key){
+  const cat = CATS[key];
+  state = {screen:'quiz', mode:'quiz', key, cat, round:0, total:6, earned:0, order: shuffle(cat.items).slice(0,6)};
+  backBtn.hidden = false;
+  nextQuiz();
+}
+function nextQuiz(){
+  const s = state;
+  if (s.round >= s.total) return finish(() => startQuiz(s.key));
+  s.target = s.order[s.round];
+  s.opts = shuffle([s.target, ...shuffle(s.cat.items.filter(i => i !== s.target)).slice(0,3)]);
+  s.locked = false;
+  app.innerHTML = `
+    ${dots(s.round, s.total)}
+    <h2>Къде е…?</h2>
+    <button class="listen" id="listen">🔊 Чуй пак</button>
+    <div class="opts four">
+      ${s.opts.map((o,i) => `<button class="opt" data-i="${i}" aria-label="картинка ${i+1}">${pic(o,s.cat)}</button>`).join('')}
+    </div>
+    <div class="hint" id="hint"></div>`;
+  const say = () => speak(askFor(s.target, s.cat));
+  document.getElementById('listen').onclick = say;
+  timer = setTimeout(say, 350);
+  app.querySelectorAll('.opt').forEach(b => b.onclick = () => answer(b));
+}
+function answer(btn){
+  const s = state; if (s.locked) return;
+  const hint = document.getElementById('hint');
+  if (s.opts[btn.dataset.i] === s.target){
+    s.locked = true; s.earned++; addStar();
+    btn.classList.add('right'); burst(btn);
+    hint.textContent = `${s.target[1]} — ${s.target[2]}! ${pick(PRAISE_BG)}`;
+    speak(s.target[1] + '! ' + pick(PRAISE), s.target[2] + '! ' + pick(PRAISE_BG));
+    timer = setTimeout(() => { s.round++; nextQuiz(); }, 2000);
+  } else {
+    btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong');
+    hint.textContent = 'Опитай пак! 💪';
+    speak('Try again! ' + askFor(s.target, s.cat), 'Опитай пак!');
+  }
+}
+
+/* ---------- Counting ---------- */
+function startCount(){
+  state = {screen:'count', mode:'count', round:0, total:6, earned:0};
+  backBtn.hidden = false;
+  nextCount();
+}
+function nextCount(){
+  const s = state;
+  if (s.round >= s.total) return finish(startCount);
+  s.n = 1 + Math.floor(Math.random()*10);
+  s.thing = pick(COUNT_THINGS);
+  s.tapped = 0; s.locked = false;
+  const others = shuffle([1,2,3,4,5,6,7,8,9,10].filter(x => x !== s.n)).slice(0,2);
+  s.opts = shuffle([s.n, ...others]);
+  app.innerHTML = `
+    ${dots(s.round, s.total)}
+    <h2>How many? Колко са?</h2>
+    <p class="sub">Докосни всяко, за да броиш на английски</p>
+    <div class="basket">
+      ${Array.from({length:s.n},(_,i)=>`<button class="thing" data-i="${i}" aria-label="брой">${s.thing}</button>`).join('')}
+    </div>
+    <div class="opts nums">
+      ${s.opts.map(n => `<button class="opt" data-n="${n}">${n}<small>${NUMS[n-1][0]}</small></button>`).join('')}
+    </div>
+    <div class="hint" id="hint"></div>`;
+  timer = setTimeout(() => speak('How many?', 'Колко са?'), 350);
+  app.querySelectorAll('.thing').forEach(t => t.onclick = () => {
+    if (t.classList.contains('counted')) { speak(NUMS[t.dataset.c-1][0], NUMS[t.dataset.c-1][1]); return; }
+    s.tapped++; t.dataset.c = s.tapped;
+    t.classList.add('counted');
+    t.insertAdjacentHTML('beforeend', `<span class="n">${s.tapped}</span>`);
+    speak(NUMS[s.tapped-1][0], NUMS[s.tapped-1][1]);
+  });
+  app.querySelectorAll('.nums .opt').forEach(b => b.onclick = () => {
+    if (s.locked) return;
+    const n = +b.dataset.n, hint = document.getElementById('hint');
+    if (n === s.n){
+      s.locked = true; s.earned++; addStar();
+      b.classList.add('right'); burst(b);
+      hint.textContent = `${NUMS[n-1][0]} — ${NUMS[n-1][1]}! ${pick(PRAISE_BG)}`;
+      speak(NUMS[n-1][0] + '! ' + pick(PRAISE), NUMS[n-1][1] + '! ' + pick(PRAISE_BG));
+      timer = setTimeout(() => { s.round++; nextCount(); }, 2000);
+    } else {
+      b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
+      hint.textContent = 'Опитай пак! Преброй ги с пръстче 👆';
+      speak("Try again! Let's count.", 'Опитай пак! Да броим.');
+    }
+  });
+}
+
+/* ---------- 3D Zoo ---------- */
+/* Animals and island modelled in Blender (zoo-models.json). If they do not load, the zoo uses the simple shapes below. */
+let zooModels = null;
+function loadModels(){
+  if (zooModels) return Promise.resolve();
+  return fetch('zoo-models.json').then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(z => {
+    const bin = Uint8Array.from(atob(z.data), c => c.charCodeAt(0)).buffer;
+    Object.values(z.models).forEach(m => m.parts.forEach(p => {
+      p.xyz = Float32Array.from(new Int16Array(bin, p.pos, p.verts*3), v => v/32767*p.scale);
+      p.tri = new Uint16Array(bin, p.idx, p.count);
+    }));
+    delete z.data;
+    zooModels = z;
+  }).catch(() => {});
+}
+function loadThree(){
+  if (window.THREE) return Promise.resolve();
+  return new Promise((res, rej) => {
+    const sc = document.createElement('script');
+    sc.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+    sc.onload = res; sc.onerror = rej;
+    document.head.appendChild(sc);
+  });
+}
+function startZoo(){
+  state = {screen:'zoo'}; backBtn.hidden = false;
+  app.innerHTML = `
+    <h2>🌍 3D зоопарк</h2>
+    <p class="sub">Докосни животно! Плъзни наляво-надясно, за да въртиш острова.</p>
+    <div class="zoo" id="zoo"><div class="zoo-label" id="zooLabel">Зареждане… 🦁</div></div>`;
+  Promise.all([loadThree(), loadModels()]).then(() => {
+    if (state.screen !== 'zoo') return;
+    buildZoo(document.getElementById('zoo'), document.getElementById('zooLabel'));
+  }).catch(() => {
+    const l = document.getElementById('zooLabel');
+    if (l) l.textContent = 'Не успях да заредя 3D. Проверете интернета.';
+  });
+}
+function buildZoo(el, label){
+  const T = THREE;
+  let renderer;
+  try { renderer = new T.WebGLRenderer({antialias:true}); }
+  catch(e){ label.textContent = 'Това устройство не поддържа 3D.'; return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(el.clientWidth, el.clientHeight);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = T.PCFSoftShadowMap;
+  el.appendChild(renderer.domElement);
+  label.textContent = 'Докосни животно! 👆';
+
+  const scene = new T.Scene();
+  scene.background = new T.Color(0xA8E2FF);
+  scene.fog = new T.Fog(0xA8E2FF, 34, 75);
+  const camera = new T.PerspectiveCamera(42, el.clientWidth / el.clientHeight, 0.1, 200);
+  scene.add(new T.HemisphereLight(0xffffff, zooModels ? 0xbfe0b0 : 0x8fcf7a, zooModels ? 0.5 : 0.65));
+  const sun = new T.DirectionalLight(0xfff4e0, zooModels ? 0.65 : 0.85);
+  sun.position.set(8, 16, 7); sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0005;
+  Object.assign(sun.shadow.camera, {left:-14, right:14, top:14, bottom:-14, near:1, far:50});
+  scene.add(sun);
+  const rim = new T.DirectionalLight(0xcfe8ff, zooModels ? 0.2 : 0.35); rim.position.set(-8, 7, -10); scene.add(rim);
+
+  /* ----- Cartoon materials: 3-step toon shading + dark outline ----- */
+  const grad = new T.DataTexture(new Uint8Array([110, 190, 255]), 3, 1, T.LuminanceFormat);
+  grad.minFilter = grad.magFilter = T.NearestFilter; grad.needsUpdate = true;
+  const mats = {};
+  const M = c => mats[c] || (mats[c] = new T.MeshToonMaterial({color:c, gradientMap:grad}));
+  const OUT = new T.MeshBasicMaterial({color:0x2B2540, side:T.BackSide});
+  const SPH = new T.SphereGeometry(1, 28, 20);
+  const capCache = {};
+  const capGeo = (r, len) => {
+    const k = r + ':' + len; if (capCache[k]) return capCache[k];
+    const pts = [], n = 8;
+    for (let i=0; i<=n; i++){ const a = -Math.PI/2 + i/n*Math.PI/2; pts.push(new T.Vector2(Math.cos(a)*r + 0.0001, -len/2 + Math.sin(a)*r)); }
+    for (let i=0; i<=n; i++){ const a = i/n*Math.PI/2; pts.push(new T.Vector2(Math.cos(a)*r + 0.0001, len/2 + Math.sin(a)*r)); }
+    return (capCache[k] = new T.LatheGeometry(pts, 18));
+  };
+  const add = (geo, c, x, y, z, p, ol = true) => {
+    const m = new T.Mesh(geo, M(c)); m.position.set(x, y, z); m.castShadow = true;
+    if (ol){ const o = new T.Mesh(geo, OUT); o.scale.setScalar(1.06); m.add(o); }
+    p.add(m); return m;
+  };
+  const ell = (rx, ry, rz, c, x, y, z, p, ol = true) => { const m = add(SPH, c, x, y, z, p, ol); m.scale.set(rx, ry, rz); return m; };
+  const cap = (r, len, c, x, y, z, p, ol = true) => add(capGeo(r, len), c, x, y, z, p, ol);
+  const cone = (r, h, c, x, y, z, p, ol = true) => add(new T.ConeGeometry(r, h, 14), c, x, y, z, p, ol);
+  const grp = (x, y, z, p) => { const g = new T.Group(); g.position.set(x, y, z); p.add(g); return g; };
+  const eye = (p, x, y, z, s) => {
+    const e = grp(x, y, z, p);
+    ell(s, s*1.15, s*0.8, 0xffffff, 0, 0, 0, e, false);
+    ell(s*0.62, s*0.75, s*0.5, 0x1D1B2E, 0, -s*0.05, s*0.42, e, false);
+    ell(s*0.22, s*0.22, s*0.15, 0xffffff, s*0.2, s*0.22, s*0.78, e, false);
+    return e;
+  };
+  const eyes = (p, x, y, z, s) => [eye(p, -x, y, z, s), eye(p, x, y, z, s)];
+  const cheeks = (p, x, y, z, s = 0.07) => { for (const sx of [-1,1]) ell(s, s*0.55, s*0.4, 0xFF9AA8, sx*x, y, z, p, false); };
+  const legs = (g, c, r, len, dx, dz, paw) => [[-1,-1],[1,-1],[-1,1],[1,1]].map(([sx,sz]) => {
+    const h = len + r, pv = grp(sx*dx, h, sz*dz, g);
+    cap(r, len, c, 0, -len/2, 0, pv);
+    if (paw) paw(pv, -h);
+    return pv;
+  });
+  const tail = (g, y, z, tilt) => { const w = grp(0, y, z, g), p = new T.Group(); p.rotation.x = tilt; w.add(p); return {w, p}; };
+
+  /* ----- Blender models ----- */
+  const stdMats = {}, kits = {};
+  const stdMat = name => {
+    if (stdMats[name]) return stdMats[name];
+    const d = zooModels.materials[name], c = new T.Color(d.color);
+    const light = 0.3*c.r + 0.59*c.g + 0.11*c.b;
+    return (stdMats[name] = new T.MeshStandardMaterial({color:c, emissive:c, roughness:d.rough,
+      emissiveIntensity: d.rough <= 0.3 || name === 'Grass' ? 0 : name === 'Skin' ? 0.25 : light > 0.8 ? 0.06 : 0.15}));
+  };
+  /* geometry of a model, shared by all its copies; the outline is the same shape pushed out along its normals */
+  const kit = name => kits[name] || (kits[name] = zooModels.models[name].parts.map(p => {
+    const geo = new T.BufferGeometry();
+    geo.setAttribute('position', new T.BufferAttribute(p.xyz, 3));
+    geo.setIndex(new T.BufferAttribute(p.tri, 1));
+    geo.computeVertexNormals();
+    let hull = null;
+    if (zooModels.materials[p.mat].outline){
+      const n = geo.attributes.normal.array;
+      hull = new T.BufferGeometry();
+      hull.setAttribute('position', new T.BufferAttribute(p.xyz.map((v, i) => v + n[i]*0.022), 3));
+      hull.setIndex(geo.index);
+    }
+    return {geo, hull, mat:stdMat(p.mat), pivot:p.pivot};
+  }));
+  const prop = (name, x, y, z, s = 1, turn = Math.random()*Math.PI*2) => {
+    const g = grp(x, y, z, scene); g.scale.setScalar(s); g.rotation.y = turn;
+    kit(name).forEach(k => {
+      const m = new T.Mesh(k.geo, k.mat); m.castShadow = true; g.add(m);
+      if (k.hull) g.add(new T.Mesh(k.hull, OUT));
+    });
+    return g;
+  };
+  const modelAnimal = name => {
+    const g = new T.Group(), P = zooModels.models[name].pivots, at = {};
+    const joint = (n, parent) => {
+      if (!P[n]) return null;
+      const o = parent ? P.Head : [0,0,0];
+      return (at[n] = grp(P[n][0]-o[0], P[n][1]-o[1], P[n][2]-o[2], parent || g));
+    };
+    ['Body','Tail'].forEach(n => joint(n));
+    const head = joint('Head');
+    const L = ['Leg_BL','Leg_BR','Leg_FL','Leg_FR'].map(n => joint(n)).filter(Boolean);
+    const E = ['Eye_L','Eye_R'].map(n => joint(n, head));
+    const ears = ['Ear_L','Ear_R'].map((n, i) => {
+      const e = joint(n, head);
+      if (e) e.userData = {base:0, axis: name === 'elephant' ? 'y' : 'z', dir: i ? 1 : -1};
+      return e;
+    }).filter(Boolean);
+    const arms = ['Arm_L','Arm_R'].map(n => joint(n)).filter(Boolean);
+    const trunk = joint('Trunk', head), jaw = joint('Jaw', head);
+    kit(name).forEach(k => {
+      const m = new T.Mesh(k.geo, k.mat); m.castShadow = true; at[k.pivot].add(m);
+      if (k.hull) at[k.pivot].add(new T.Mesh(k.hull, OUT));
+    });
+    return {g, L, head, tail:at.Tail, eyes:E, ears, arms, trunk, jaw, hop: name === 'rabbit'};
+  };
+
+  /* ----- World ----- */
+  const water = new T.Mesh(new T.CircleGeometry(80, 48), new T.MeshLambertMaterial({color: zooModels ? 0x46B4E8 : 0x5EC4F2}));
+  water.rotation.x = -Math.PI/2; water.position.y = -0.7; scene.add(water);
+  const modelWorld = () => {
+    prop('island', 0, 0, 0, 1, 0).children.forEach(m => { m.castShadow = false; m.receiveShadow = true; });
+    const on = (name, a, r, s, y = 0) => prop(name, Math.cos(a)*r, y, Math.sin(a)*r, s);
+    const edge = ['tree','palm','pine','bush','tree','palm','pine','tree','palm','bush','tree','pine'];
+    edge.forEach((name, i) => {
+      const a = i/edge.length*Math.PI*2 + 0.2;
+      if (name === 'palm') on(name, a, 10.9, 1.05, -0.42);
+      else on(name, a, name === 'bush' ? 8.7 : 8.9, name === 'pine' ? 1 : 0.9 + Math.random()*0.15);
+    });
+    [0.75, 2.4, 3.9, 5.6].forEach(a => on('rock', a, 8.4, 0.8 + Math.random()*0.4));
+    [1.3, 2.9, 4.4, 5.1, 0.45].forEach(a => on('mushroom', a, 8.1, 0.9 + Math.random()*0.5));
+    for (let i=0; i<24; i++) on('flower' + (i%3 + 1), Math.random()*Math.PI*2, 2 + Math.random()*6, 1.2 + Math.random()*0.6);
+  };
+  const simpleWorld = () => {
+    const island = new T.Mesh(new T.CylinderGeometry(11, 11.6, 1, 48), M(0x72CF62));
+    island.position.y = -0.5; island.receiveShadow = true; scene.add(island);
+    const sand = new T.Mesh(new T.CylinderGeometry(11.7, 12.3, 0.4, 48), M(0xF3DC9B));
+    sand.position.y = -0.78; scene.add(sand);
+    for (let i=0; i<9; i++){
+      const a = i/9*Math.PI*2 + 0.3, r = 9.3 + (i%2)*0.6;
+      const tree = grp(Math.cos(a)*r, 0, Math.sin(a)*r, scene);
+      cap(0.22, 1.1, 0x8B5A2B, 0, 0.75, 0, tree);
+      ell(1.05, 0.95, 1.05, i%3 ? 0x2E9E4F : 0x3DB860, 0, 2.1, 0, tree);
+      ell(0.7, 0.65, 0.7, 0x4CC46E, 0.45, 2.65, 0.25, tree);
+      ell(0.6, 0.55, 0.6, 0x34A853, -0.5, 2.5, -0.2, tree);
+    }
+    const flowerColors = [0xFF5C8A, 0xFFCF3F, 0xFFFFFF, 0xB9A8FF];
+    for (let i=0; i<30; i++){
+      const a = Math.random()*Math.PI*2, r = 2 + Math.random()*7;
+      const f = grp(Math.cos(a)*r, 0, Math.sin(a)*r, scene);
+      cap(0.02, 0.18, 0x2E9E4F, 0, 0.11, 0, f, false);
+      ell(0.1, 0.06, 0.1, flowerColors[i%4], 0, 0.24, 0, f, false);
+      ell(0.04, 0.04, 0.04, 0xFFCF3F, 0, 0.28, 0, f, false);
+    }
+    for (let i=0; i<5; i++){
+      const a = Math.random()*Math.PI*2, r = 5.5 + Math.random()*2.5;
+      ell(0.45 + Math.random()*0.3, 0.3, 0.45, 0xB8B8C6, Math.cos(a)*r, 0.05, Math.sin(a)*r, scene);
+    }
+  };
+  if (zooModels) modelWorld(); else simpleWorld();
+
+  /* ----- Animals (all face +z, feet on y = 0) ----- */
+  /* simple versions, used only when the Blender models did not load */
+  const builders = {
+    lion(){
+      const g = new T.Group(), c = 0xF4B942, mane = 0xC8662B, cream = 0xFCE7B2;
+      ell(0.72, 0.58, 1.0, c, 0, 1.05, 0, g);
+      ell(0.55, 0.35, 0.8, cream, 0, 0.82, 0.05, g, false);
+      const L = legs(g, c, 0.16, 0.55, 0.4, 0.55, (pv, h) => ell(0.19, 0.11, 0.24, cream, 0, h + 0.1, 0.05, pv));
+      const head = grp(0, 1.75, 0.95, g);
+      ell(0.58, 0.58, 0.32, mane, 0, 0, -0.18, head);
+      for (let i=0; i<14; i++){ const a = i/14*Math.PI*2; ell(0.23, 0.23, 0.2, i%2 ? mane : 0xB5571F, Math.cos(a)*0.52, Math.sin(a)*0.52, -0.06, head); }
+      ell(0.45, 0.42, 0.4, c, 0, 0, 0.1, head);
+      for (const sx of [-1,1]) ell(0.12, 0.12, 0.07, c, sx*0.3, 0.36, 0.12, head);
+      ell(0.27, 0.19, 0.17, cream, 0, -0.14, 0.42, head);
+      ell(0.1, 0.07, 0.06, 0x5A3A1A, 0, -0.04, 0.57, head, false);
+      const E = eyes(head, 0.17, 0.09, 0.43, 0.085);
+      cheeks(head, 0.27, -0.08, 0.41);
+      const t = tail(g, 1.15, -0.95, -1.0);
+      cap(0.05, 0.75, c, 0, 0.42, 0, t.p); ell(0.13, 0.16, 0.13, mane, 0, 0.85, 0, t.p);
+      return {g, L, head, tail:t.w, eyes:E};
+    },
+    crocodile(){
+      const g = new T.Group(), c = 0x4CAF50, b = 0xC5E1A5, d = 0x2E7D32;
+      ell(0.62, 0.32, 1.05, c, 0, 0.5, 0, g);
+      ell(0.52, 0.2, 0.95, b, 0, 0.36, 0.02, g, false);
+      for (let i=0; i<6; i++){ const z = -0.75 + i*0.3; cone(0.07, 0.16, d, 0, 0.5 + 0.32*Math.sqrt(1 - (z/1.05)**2) + 0.04, z, g, false); }
+      const L = legs(g, c, 0.12, 0.18, 0.5, 0.6, (pv, h) => ell(0.16, 0.07, 0.21, c, 0, h + 0.06, 0.06, pv));
+      const head = grp(0, 0.55, 0.95, g);
+      ell(0.4, 0.16, 0.72, c, 0, 0.06, 0.5, head);
+      for (const sx of [-1,1]){
+        for (let i=0; i<5; i++){ const tth = cone(0.035, 0.09, 0xffffff, sx*0.33, -0.08, 0.2 + i*0.17, head, false); tth.rotation.x = Math.PI; }
+        ell(0.13, 0.12, 0.13, c, sx*0.2, 0.2, 0.15, head);
+        ell(0.03, 0.02, 0.03, d, sx*0.08, 0.2, 1.12, head, false);
+      }
+      const jaw = grp(0, -0.02, 0.05, head);
+      ell(0.36, 0.09, 0.68, b, 0, -0.07, 0.45, jaw);
+      const E = eyes(head, 0.2, 0.28, 0.22, 0.075);
+      const tl = grp(0, 0.48, -0.95, g);
+      [[0.42,0.25,0.5,-0.3],[0.3,0.18,0.45,-0.75],[0.2,0.12,0.4,-1.15],[0.11,0.07,0.32,-1.5]].forEach((s,i) => {
+        ell(s[0], s[1], s[2], c, 0, -0.02*i, s[3], tl);
+        cone(0.05, 0.12, d, 0, s[1] - 0.02*i + 0.02, s[3], tl, false);
+      });
+      return {g, L, head, tail:tl, eyes:E, jaw};
+    },
+    elephant(){
+      const g = new T.Group(), c = 0xA7B4C2, inner = 0xF2B8C6;
+      ell(0.9, 0.8, 1.15, c, 0, 1.45, 0, g);
+      const L = legs(g, c, 0.26, 0.6, 0.5, 0.55, (pv, h) => {
+        ell(0.28, 0.09, 0.28, 0x98A5B4, 0, h + 0.08, 0, pv);
+        for (const sx of [-1,0,1]) ell(0.06, 0.06, 0.04, 0xF4EFE6, sx*0.12, h + 0.1, 0.25, pv, false);
+      });
+      const head = grp(0, 1.95, 1.0, g);
+      ell(0.62, 0.58, 0.55, c, 0, 0, 0.05, head);
+      const ears = [-1,1].map(sx => {
+        const eg = grp(sx*0.72, 0.02, -0.08, head);
+        eg.rotation.y = sx*0.35; eg.userData = {base: eg.rotation.y, axis:'y', dir:sx};
+        ell(0.48, 0.55, 0.06, c, 0, 0, 0, eg);
+        ell(0.36, 0.42, 0.03, inner, 0, -0.02, 0.05, eg, false);
+        return eg;
+      });
+      const trunk = grp(0, -0.12, 0.52, head);
+      [[0.17,-0.05,0.08],[0.15,-0.3,0.18],[0.13,-0.55,0.22],[0.11,-0.78,0.28]].forEach(s => ell(s[0], 0.2, s[0], c, 0, s[1], s[2], trunk));
+      ell(0.13, 0.06, 0.13, 0x98A5B4, 0, -0.95, 0.32, trunk);
+      for (const sx of [-1,1]){ const tk = cone(0.06, 0.38, 0xFFFDF5, sx*0.25, -0.3, 0.45, head); tk.rotation.x = 2.0; }
+      const E = eyes(head, 0.27, 0.13, 0.5, 0.08);
+      cheeks(head, 0.38, -0.08, 0.42, 0.08);
+      const t = tail(g, 1.55, -1.1, -2.4);
+      cap(0.04, 0.5, c, 0, 0.28, 0, t.p); ell(0.07, 0.12, 0.07, 0x5C6470, 0, 0.6, 0, t.p);
+      return {g, L, head, tail:t.w, eyes:E, ears, trunk};
+    },
+    giraffe(){
+      const g = new T.Group(), c = 0xF7C948, s = 0xB5651D, m = 0xF3E0B5, hoof = 0x4A3426;
+      const bc = new T.Vector3(0, 1.95, 0);
+      ell(0.6, 0.55, 0.85, c, bc.x, bc.y, bc.z, g);
+      for (let i=0; i<14; i++){
+        const th = Math.random()*Math.PI*2, ph = 0.35 + Math.random()*1.25;
+        const p = new T.Vector3(0.6*Math.sin(ph)*Math.cos(th), 0.55*Math.cos(ph), 0.85*Math.sin(ph)*Math.sin(th));
+        const sp = ell(0.12, 0.1, 0.03, s, bc.x + p.x*1.01, bc.y + p.y*1.01, bc.z + p.z*1.01, g, false);
+        sp.lookAt(bc.clone().add(p.multiplyScalar(2)));
+      }
+      const L = legs(g, c, 0.1, 1.25, 0.32, 0.5, (pv, h) => ell(0.12, 0.08, 0.13, hoof, 0, h + 0.07, 0.02, pv));
+      const neck = grp(0, 2.25, 0.55, g); neck.rotation.x = 0.35;
+      cap(0.15, 1.3, c, 0, 0.75, 0, neck);
+      for (let i=0; i<6; i++) ell(0.04, 0.1, 0.05, s, 0, 0.25 + i*0.25, -0.15, neck, false);
+      for (let i=0; i<8; i++){ const a = i*2.3, sp = ell(0.07, 0.08, 0.02, s, Math.sin(a)*0.155, 0.25 + i*0.17, Math.cos(a)*0.155, neck, false); sp.rotation.y = a; }
+      const head = grp(0, 1.55, 0.02, neck); head.rotation.x = -0.35;
+      ell(0.24, 0.23, 0.34, c, 0, 0, 0.05, head);
+      ell(0.19, 0.16, 0.18, m, 0, -0.06, 0.32, head);
+      for (const sx of [-1,1]){
+        ell(0.025, 0.02, 0.02, hoof, sx*0.07, -0.02, 0.49, head, false);
+        cap(0.035, 0.14, c, sx*0.1, 0.3, -0.05, head); ell(0.055, 0.055, 0.055, s, sx*0.1, 0.42, -0.05, head);
+        const ear = ell(0.12, 0.05, 0.07, c, sx*0.27, 0.12, -0.05, head); ear.rotation.z = sx*0.4;
+      }
+      const E = eyes(head, 0.16, 0.08, 0.2, 0.065);
+      const t = tail(g, 2.0, -0.82, -2.6);
+      cap(0.03, 0.7, c, 0, 0.38, 0, t.p); ell(0.06, 0.12, 0.06, hoof, 0, 0.8, 0, t.p);
+      return {g, L, head, tail:t.w, eyes:E};
+    },
+    rabbit(){
+      const g = new T.Group(), c = 0xFAF7F2, p = 0xF7A8B8;
+      ell(0.55, 0.5, 0.62, c, 0, 0.55, -0.05, g);
+      for (const sx of [-1,1]){ ell(0.16, 0.09, 0.32, c, sx*0.28, 0.08, 0.2, g); ell(0.1, 0.12, 0.1, c, sx*0.17, 0.28, 0.48, g); }
+      const head = grp(0, 1.15, 0.32, g);
+      ell(0.42, 0.38, 0.38, c, 0, 0, 0, head);
+      ell(0.17, 0.12, 0.1, c, 0, -0.12, 0.32, head, false);
+      ell(0.06, 0.045, 0.04, 0xF07A9A, 0, -0.04, 0.39, head, false);
+      ell(0.05, 0.06, 0.02, 0xffffff, 0, -0.2, 0.37, head, false);
+      const ears = [-1,1].map(sx => {
+        const ep = grp(sx*0.15, 0.3, -0.05, head);
+        ep.rotation.z = -sx*0.18; ep.userData = {base: ep.rotation.z, axis:'z', dir:sx};
+        cap(0.1, 0.45, c, 0, 0.32, 0, ep);
+        ell(0.055, 0.27, 0.02, p, 0, 0.33, 0.09, ep, false);
+        return ep;
+      });
+      const E = eyes(head, 0.17, 0.08, 0.31, 0.08);
+      cheeks(head, 0.25, -0.08, 0.3);
+      ell(0.18, 0.18, 0.18, 0xffffff, 0, 0.58, -0.68, g);
+      return {g, L:[], head, eyes:E, ears, hop:true};
+    },
+    pig(){
+      const g = new T.Group(), c = 0xF8B4C4, d = 0xEE8FA6;
+      ell(0.7, 0.58, 0.85, c, 0, 0.9, 0, g);
+      const L = legs(g, c, 0.14, 0.28, 0.38, 0.45, (pv, h) => ell(0.15, 0.07, 0.15, d, 0, h + 0.06, 0, pv));
+      const head = grp(0, 1.2, 0.72, g);
+      ell(0.46, 0.43, 0.4, c, 0, 0, 0, head);
+      const sn = add(new T.CylinderGeometry(0.2, 0.21, 0.16, 24), d, 0, -0.06, 0.42, head); sn.rotation.x = Math.PI/2;
+      for (const sx of [-1,1]){
+        ell(0.04, 0.055, 0.02, 0x9C4A60, sx*0.07, -0.06, 0.505, head, false);
+        const ear = cone(0.14, 0.25, d, sx*0.28, 0.36, 0.02, head); ear.rotation.z = -sx*0.5; ear.rotation.x = 0.4;
+      }
+      const E = eyes(head, 0.19, 0.11, 0.33, 0.075);
+      cheeks(head, 0.3, -0.1, 0.3);
+      const tl = grp(0, 1.0, -0.86, g);
+      const tor = add(new T.TorusGeometry(0.09, 0.03, 8, 20, Math.PI*1.7), c, 0, 0, 0, tl); tor.rotation.y = Math.PI/2;
+      return {g, L, head, tail:tl, eyes:E};
+    }
+  };
+  const ZOO = [
+    {b:'lion', en:'lion', bg:'лъв', say:"Roar! I'm a lion!", sayBg:'Р-р-р! Аз съм лъв!', bits:['💥','👑','⭐'], speed:1.3},
+    {b:'crocodile', en:'crocodile', bg:'крокодил', say:"Snap, snap! I'm a crocodile!", sayBg:'Аз съм крокодил!', bits:['🐟','💧','⭐'], speed:0.9},
+    {b:'elephant', en:'elephant', bg:'слон', say:"Toot, toot! I'm an elephant!", sayBg:'Аз съм слон!', bits:['💦','🌈','💧'], speed:0.8},
+    {b:'giraffe', en:'giraffe', bg:'жираф', say:"I'm a giraffe! I'm very tall!", sayBg:'Аз съм жираф! Много съм висок!', bits:['🌿','🍃','⭐'], speed:1.0},
+    {b:'rabbit', en:'rabbit', bg:'заек', say:"Hop, hop! I'm a rabbit!", sayBg:'Аз съм зайче!', bits:['🥕','🌼','⭐'], speed:1.6},
+    {b:'pig', en:'pig', bg:'прасе', say:"Oink, oink! I'm a pig!", sayBg:'Грух-грух! Аз съм прасе!', bits:['💖','🍎','⭐'], speed:1.1},
+    {b:'lora', en:'Lora', bg:'Лора', say:"Hello! I'm Lora! I love animals!", sayBg:'Здравей! Аз съм Лора! Обичам животните!', bits:['💖','🌸','⭐'], speed:1.1},
+    {b:'grandpa', en:'Grandpa', bg:'Дядо', say:"Hello! I'm Lora's grandpa! Krasimir!", sayBg:'Здравей! Аз съм дядото на Лора! Красимир!', bits:['💖','😊','⭐'], speed:0.8}
+  ];
+  const SCALE = 0.9;
+  const randPt = () => { const r = Math.sqrt(Math.random())*7.2, a = Math.random()*Math.PI*2; return {x:Math.cos(a)*r, z:Math.sin(a)*r}; };
+  const animals = ZOO.filter(z => zooModels ? zooModels.models[z.b] : builders[z.b]).map((z, i) => {
+    const built = zooModels ? modelAnimal(z.b) : builders[z.b]();
+    const g = built.g; g.scale.setScalar(SCALE);
+    const ang = i/ZOO.length*Math.PI*2;
+    g.position.set(Math.cos(ang)*4, 0, Math.sin(ang)*4);
+    g.rotation.y = Math.random()*Math.PI*2;
+    scene.add(g);
+    const a = Object.assign({z, target: randPt(), speed: z.speed, action: 0, base: 0, wait: 0,
+      phase: Math.random()*6, seed: Math.random()*6, blink: 1 + Math.random()*3,
+      headBase: built.head ? built.head.rotation.x : 0, L:[], ears:[]}, built);
+    a.hop = !!built.hop;
+    g.traverse(o => { o.userData.animal = a; });
+    return a;
+  });
+
+  /* ----- Camera control ----- */
+  let theta = 0.6, phi = 0.5, rad = 21, dragging = false, moved = 0, lastX = 0, lastY = 0, idle = 0;
+  const cv = renderer.domElement;
+  cv.addEventListener('pointerdown', e => { dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; });
+  cv.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX, dy = e.clientY - lastY;
+    moved += Math.abs(dx) + Math.abs(dy); lastX = e.clientX; lastY = e.clientY;
+    theta -= dx*0.008; phi = Math.min(1.1, Math.max(0.2, phi + dy*0.005)); idle = 0;
+  });
+  cv.addEventListener('pointerup', e => { if (dragging && moved < 8) pick(e); dragging = false; });
+  cv.addEventListener('pointercancel', () => { dragging = false; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); rad = Math.min(32, Math.max(10, rad + e.deltaY*0.02)); }, {passive:false});
+
+  const ray = new T.Raycaster(), ndc = new T.Vector2();
+  function pick(e){
+    const r = cv.getBoundingClientRect();
+    ndc.set(((e.clientX - r.left)/r.width)*2 - 1, -((e.clientY - r.top)/r.height)*2 + 1);
+    ray.setFromCamera(ndc, camera);
+    const hit = ray.intersectObjects(animals.map(a => a.g), true)[0];
+    if (!hit) return;
+    const a = hit.object.userData.animal;
+    if (!a || a.action > 0) return;
+    a.action = 1.2; a.base = a.g.rotation.y;
+    speak(a.z.say, a.z.sayBg);
+    label.textContent = `${a.z.en} — ${a.z.bg}`;
+    label.classList.remove('pop'); void label.offsetWidth; label.classList.add('pop');
+    const v = a.g.position.clone(); v.y += 2; v.project(camera);
+    const dot = document.createElement('div');
+    dot.style.cssText = `position:fixed;width:1px;height:1px;left:${r.left + (v.x+1)/2*r.width}px;top:${r.top + (1-v.y)/2*r.height}px`;
+    document.body.appendChild(dot); burst(dot, a.z.bits); dot.remove();
+  }
+
+  const ro = new ResizeObserver(() => {
+    const w = el.clientWidth, h = el.clientHeight; if (!w || !h) return;
+    renderer.setSize(w, h); camera.aspect = w/h; camera.updateProjectionMatrix();
+  });
+  ro.observe(el);
+
+  /* ----- Loop ----- */
+  const clock = new T.Clock(); let raf = 0, time = 0;
+  function tick(){
+    raf = requestAnimationFrame(tick);
+    const dt = Math.min(clock.getDelta(), 0.05); time += dt;
+    idle += dt; if (!dragging && idle > 2) theta += dt*0.07;
+    camera.position.set(rad*Math.sin(theta)*Math.cos(phi), rad*Math.sin(phi), rad*Math.cos(theta)*Math.cos(phi));
+    camera.lookAt(0, 1.2, 0);
+    for (const a of animals){
+      const g = a.g;
+      const up = a.action > 0 ? Math.sin((1 - a.action/1.2)*Math.PI) : 0;
+      /* life: blinking, tail, head, ears, trunk, jaw */
+      a.blink -= dt;
+      const closed = a.blink < 0;
+      if (a.blink < -0.13) a.blink = 1.5 + Math.random()*3.5;
+      if (a.eyes) a.eyes.forEach(e => { e.scale.y = closed ? 0.12 : 1; });
+      if (a.tail) a.tail.rotation.y = Math.sin(time*5 + a.seed)*0.35 + up*Math.sin(time*25)*0.4;
+      if (a.head) a.head.rotation.x = a.headBase + Math.sin(time*2 + a.seed)*0.05 - up*0.15;
+      a.ears.forEach(e => { e.rotation[e.userData.axis] = e.userData.base + e.userData.dir*(Math.sin(time*3 + a.seed)*0.12 + up*0.4); });
+      if (a.trunk) a.trunk.rotation.x = Math.sin(time*1.5 + a.seed)*0.15 - up*1.1;
+      if (a.arms && a.arms.length){ /* arms swing while walking; the right one waves when she stops or is tapped */
+        const wave = a.action > 0 || a.wait > 0, swing = wave ? 0 : Math.sin(a.phase)*0.6;
+        a.lift = (a.lift || 0) + ((wave ? 1 : 0) - (a.lift || 0))*Math.min(1, dt*8);
+        a.arms[0].rotation.x = -swing; a.arms[1].rotation.x = swing;
+        a.arms[1].rotation.z = a.lift*(2.1 + Math.sin(time*9)*0.3);
+      }
+      if (a.jaw) a.jaw.rotation.x = up*0.55 + Math.max(0, Math.sin(time*0.7 + a.seed) - 0.9)*1.5;
+      if (a.action > 0){
+        a.action = Math.max(0, a.action - dt);
+        const t = 1 - a.action/1.2;
+        g.position.y = up*1.8; g.rotation.y = a.base + t*Math.PI*2; g.scale.setScalar(SCALE*(1 + up*0.2));
+        if (a.action === 0){ g.rotation.y = a.base; g.scale.setScalar(SCALE); g.position.y = 0; }
+        continue;
+      }
+      if (a.wait > 0){ a.wait -= dt; g.position.y = 0; a.L.forEach(l => { l.rotation.x *= 0.85; }); continue; }
+      const dx = a.target.x - g.position.x, dz = a.target.z - g.position.z, d = Math.hypot(dx, dz);
+      if (d < 0.3){ a.target = randPt(); a.wait = Math.random() < 0.4 ? 1 + Math.random()*2 : 0; continue; }
+      let diff = Math.atan2(dx, dz) - g.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      g.rotation.y += diff*Math.min(1, dt*3);
+      if (Math.abs(diff) < 1){ const st = a.speed*dt; g.position.x += dx/d*st; g.position.z += dz/d*st; }
+      a.phase += dt*a.speed*6;
+      g.position.y = a.hop ? Math.abs(Math.sin(a.phase*0.8))*0.6 : Math.abs(Math.sin(a.phase))*0.06;
+      g.rotation.z = a.hop ? 0 : Math.sin(a.phase)*0.03;
+      a.L.forEach((l, i) => { l.rotation.x = Math.sin(a.phase + ((i === 0 || i === 3) ? 0 : Math.PI))*0.5; });
+    }
+    renderer.render(scene, camera);
+  }
+  tick();
+
+  cleanup = () => {
+    cancelAnimationFrame(raf); ro.disconnect();
+    const geos = new Set(), ms = new Set();
+    scene.traverse(o => { if (o.geometry) geos.add(o.geometry); if (o.material) ms.add(o.material); });
+    geos.forEach(x => x.dispose()); ms.forEach(x => x.dispose()); grad.dispose();
+    renderer.dispose();
+    if (renderer.forceContextLoss) renderer.forceContextLoss();
+  };
+}
+
+/* ---------- Doctor ---------- */
+function loadPatients(){ try { return JSON.parse(localStorage.getItem('lora-patients') || '{}') || {}; } catch(e){ return {}; } }
+function savePatient(emoji){
+  const d = loadPatients(); d[emoji] = (d[emoji] || 0) + 1;
+  try { localStorage.setItem('lora-patients', JSON.stringify(d)); } catch(e){}
+}
+function doctorRank(n){
+  if (n >= 40) return ['👑','Главен лекар','Chief doctor'];
+  if (n >= 20) return ['🥇','Супер доктор','Super doctor'];
+  if (n >= 8)  return ['🩺','Доктор','Doctor'];
+  return ['🌱','Малък доктор','Little doctor'];
+}
+function doctorHub(){
+  state = {screen:'dochub'}; backBtn.hidden = false;
+  const d = loadPatients(), total = Object.values(d).reduce((a,b) => a+b, 0);
+  const kinds = PATIENTS.filter(p => d[p[0]]).length, r = doctorRank(total);
+  app.innerHTML = `
+    <div class="owl-wrap"><button class="owl" id="owl" aria-label="Софи">👩‍⚕️</button><div class="bubble">Hello, doctor Lora!</div></div>
+    <h1>Болницата на доктор Лора</h1>
+    <div class="rank"><span class="rank-i">${r[0]}</span><span><b>${r[1]}</b><small>${r[2]} · излекувани: ${total}</small></span></div>
+    <div class="menu" style="margin-top:18px">
+      <button class="big c2" id="go"><span class="e">🚑</span><span>Нов пациент<small>Идва линейката!</small></span></button>
+      <button class="big c1" id="words"><span class="e">📖</span><span>Докторски думи<small>doctor, nurse, medicine…</small></span></button>
+      <button class="big c3" id="album"><span class="e">🏅</span><span>Моите пациенти<small>${kinds} от ${PATIENTS.length} животни</small></span></button>
+    </div>`;
+  document.getElementById('owl').onclick = () => speak("Hello, doctor Lora! Let's help the animals!", 'Здравей, доктор Лора! Хайде да помогнем на животните!');
+  timer = setTimeout(() => speak(`Hello, doctor Lora! You are a ${r[2].toLowerCase()}!`, `Здравей, доктор Лора! Ти си ${r[1].toLowerCase()}!`), 350);
+  document.getElementById('go').onclick = () => go(startDoctor);
+  document.getElementById('words').onclick = () => go(() => { learn('hospital'); state.back = 'doctor'; });
+  document.getElementById('album').onclick = () => go(doctorAlbum);
+}
+function doctorAlbum(){
+  state = {screen:'album', back:'doctor'}; backBtn.hidden = false;
+  const d = loadPatients(), kinds = PATIENTS.filter(p => d[p[0]]).length;
+  app.innerHTML = `
+    <h2>🏅 Моите пациенти</h2>
+    <p class="sub">Събра ${kinds} от ${PATIENTS.length}. Излекувай всички животни!</p>
+    <div class="grid album">
+      ${PATIENTS.map((p,i) => d[p[0]]
+        ? `<button class="card" data-i="${i}"><span class="pic">${p[0]}</span><span class="en">${p[1].replace(/^an? /,'')}</span><span class="bg">${p[2]} · ⭐×${d[p[0]]}</span></button>`
+        : `<div class="card locked"><span class="pic">${p[0]}</span><span class="en">?</span><span class="bg">още не</span></div>`).join('')}
+    </div>`;
+  app.querySelectorAll('.album button.card').forEach(b => b.onclick = () => {
+    const p = PATIENTS[b.dataset.i]; speak(`${p[1].replace(/^an? /,'')}! Thank you, doctor Lora!`, p[2]);
+    b.classList.remove('said'); void b.offsetWidth; b.classList.add('said');
+  });
+}
+function startDoctor(){
+  const order = shuffle(PATIENTS).slice(0,6), probs = shuffle(PROBLEMS);
+  /* rounds 1-3: one problem, rounds 4-6: two problems */
+  const plan = order.map((p, i) => i < 3 ? [probs[i]] : [probs[3 + (i-3)*2], probs[4 + (i-3)*2]]);
+  state = {screen:'doctor', round:0, total:6, order, plan};
+  backBtn.hidden = false;
+  nextPatient();
+}
+function fly(fromEl, toEl, emoji){
+  const a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+  const sp = document.createElement('span');
+  sp.className = 'flying'; sp.textContent = emoji;
+  sp.style.left = (a.left + a.width/2 - 24) + 'px';
+  sp.style.top = (a.top + a.height/2 - 24) + 'px';
+  document.body.appendChild(sp);
+  const dx = (b.left + b.width/2) - (a.left + a.width/2), dy = (b.top + b.height/2) - (a.top + a.height/2);
+  requestAnimationFrame(() => requestAnimationFrame(() => { sp.style.transform = `translate(${dx}px,${dy}px) scale(1.4)`; }));
+  setTimeout(() => sp.remove(), 800);
+}
+function nextPatient(){
+  const s = state;
+  if (s.round >= s.total){ finish(startDoctor); state.back = 'doctor'; return; }
+  s.pat = s.order[s.round];
+  s.probs = s.plan[s.round];
+  s.todo = s.probs.map(p => p.cure);
+  s.locked = true;
+  const nTools = s.probs.length > 1 ? 6 : 4;
+  const wrong = shuffle(Object.keys(TOOLS).filter(k => !s.todo.includes(k))).slice(0, nTools - s.todo.length);
+  s.tools = shuffle([...s.todo, ...wrong]);
+  const enAll = s.probs.map(p => p.en).join(' And… '), bgAll = s.probs.map(p => p.bg).join(' И… ');
+  app.innerHTML = `
+    ${dots(s.round, s.total)}
+    <h2>🩺 Доктор Лора ${s.probs.length > 1 ? '<span class="lvl">⭐ трудно</span>' : ''}</h2>
+    <div class="clinic er">
+      <div class="amb" id="amb">🚑</div>
+      <div class="patient sick arriving" id="patient"><span class="face">${s.pat[0]}</span>
+        <span class="badges" id="badges" hidden>${s.probs.map(p => `<span class="badge" data-cure="${p.cure}">${p.icon}</span>`).join('')}</span></div>
+      <div><div class="says" id="says">Не се чувствам добре… Прегледай ме!</div></div>
+      <div class="therm" id="therm" hidden></div>
+      <div class="row" id="examRow"><button class="listen" id="steth" style="margin:0">🩺 Прегледай</button></div>
+      <div class="row" id="helpRow" hidden>
+        <button class="small-btn" id="again">🔊 Чуй пак</button>
+        <button class="small-btn" id="bgBtn">❓ Какво казва?</button>
+      </div>
+    </div>
+    <p class="sub" id="toolHint" hidden></p>
+    <div class="tools" id="tools" hidden>
+      ${s.tools.map(k => `<button class="tool" data-k="${k}"><span class="ti">${TOOLS[k][0]}</span><span class="tl">${TOOLS[k][1]}</span></button>`).join('')}
+    </div>
+    <div class="hint" id="hint"></div>`;
+  const patient = document.getElementById('patient'), says = document.getElementById('says'), hint = document.getElementById('hint');
+  const toolHint = document.getElementById('toolHint');
+  const name = s.pat[1];
+  speak('Nee-naw, nee-naw!', null);
+  timer = setTimeout(() => {
+    s.locked = false;
+    speak(`Hello, doctor! I'm ${name}. I don't feel good.`, `Здравей, докторе! Аз съм ${s.pat[2]}. Не се чувствам добре.`);
+  }, 1500);
+  const sayProblem = () => speak(enAll, null);
+  const needsTherm = s.probs.some(p => p.therm);
+  const showTools = () => {
+    ['helpRow','tools','toolHint'].forEach(id => document.getElementById(id).hidden = false);
+    toolHint.textContent = s.todo.length > 1 ? 'Животното има 2 проблема! Избери 2 неща:' : 'С какво ще помогнеш? Избери:';
+  };
+  document.getElementById('steth').onclick = () => {
+    if (s.locked) return;
+    speak(`Boom, boom. ${enAll}`, null);
+    says.innerHTML = `${s.probs.map(p => p.en).join('<br>')}<span class="bgt" hidden>${s.probs.map(p => p.bg).join('<br>')}</span>`;
+    document.getElementById('badges').hidden = false;
+    const examRow = document.getElementById('examRow');
+    if (needsTherm){
+      examRow.innerHTML = '<button class="listen" id="thermBtn" style="margin:0">🌡️ Измери температура</button>';
+      document.getElementById('helpRow').hidden = false;
+      document.getElementById('thermBtn').onclick = () => {
+        const t = document.getElementById('therm');
+        t.hidden = false; t.innerHTML = '🌡️ <b>39°</b> <span>hot! — топло!</span>';
+        t.classList.add('pop');
+        speak("Thirty-nine. It's hot! You have a fever.", 'Тридесет и девет. Имаш температура!');
+        examRow.hidden = true; showTools();
+      };
+    } else { examRow.hidden = true; showTools(); }
+  };
+  document.getElementById('again').onclick = sayProblem;
+  document.getElementById('bgBtn').onclick = () => { const t = says.querySelector('.bgt'); if (t) t.hidden = false; speak(null, bgAll); };
+  app.querySelectorAll('.tool').forEach(b => b.onclick = () => {
+    if (s.locked) return;
+    const k = b.dataset.k;
+    if (s.todo.includes(k)){
+      s.todo = s.todo.filter(x => x !== k);
+      b.disabled = true; b.classList.add('used');
+      fly(b, patient, TOOLS[k][0]);
+      const badge = app.querySelector(`.badge[data-cure="${k}"]`);
+      setTimeout(() => { if (badge) badge.classList.add('gone'); }, 700);
+      if (s.todo.length){
+        speak(`${TOOLS[k][1]}! Thank you! But…`, `${TOOLS[k][2]}! Благодаря! Но…`);
+        hint.textContent = `${TOOLS[k][1]} — ${TOOLS[k][2]}! Има още един проблем 👀`;
+        return;
+      }
+      s.locked = true;
+      timer = setTimeout(() => {
+        patient.classList.remove('sick'); patient.classList.add('healed');
+        burst(patient, ['💖','⭐','✨','💗']);
+        says.innerHTML = `Thank you, doctor Lora! I feel better! 💖<span class="bgt">Благодаря, доктор Лора! Вече съм добре!</span>`;
+        hint.textContent = `${TOOLS[k][1]} — ${TOOLS[k][2]}! ${pick(PRAISE_BG)}`;
+        speak(`${TOOLS[k][1]}! Thank you, doctor Lora! I feel better now! Bye-bye!`, `${TOOLS[k][2]}! Благодаря, доктор Лора! Вече съм добре! Чао!`);
+        addStar(); if (s.probs.length > 1) addStar();
+        savePatient(s.pat[0]);
+        timer = setTimeout(() => {
+          patient.classList.add('leaving');
+          timer = setTimeout(() => { s.round++; nextPatient(); }, 900);
+        }, 2600);
+      }, 750);
+    } else {
+      b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
+      hint.textContent = `Не, не ${TOOLS[k][2]}. Опитай пак!`;
+      speak(`No, not the ${TOOLS[k][1]}!`, `Не, не ${TOOLS[k][2]}!`);
+      setTimeout(() => { b.disabled = true; }, 450);
+    }
+  });
+}
+
+/* ---------- Say it in English ---------- */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+const norm = t => t.toLowerCase().replace(/[^a-z' ]/g, ' ').replace(/\s+/g, ' ').trim();
+function startSay(key){
+  const cat = CATS[key];
+  state = {screen:'say', mode:'say', key, cat, round:0, total:8, order: shuffle(cat.items).slice(0, Math.min(8, cat.items.length))};
+  state.total = state.order.length;
+  backBtn.hidden = false;
+  nextSay();
+}
+function nextSay(){
+  const s = state;
+  if (s.round >= s.total) return finish(() => startSay(s.key));
+  const it = s.t = s.order[s.round]; s.locked = false; s.tries = 0;
+  app.innerHTML = `
+    ${dots(s.round, s.total)}
+    <h2>Как е на английски?</h2>
+    <div class="clinic say-card">
+      <div class="say-pic">${pic(it, s.cat)}</div>
+      <div class="says">${it[2]}</div>
+      <div class="say-answer" id="answer" hidden>${it[1]}</div>
+    </div>
+    <div class="row">
+      ${SR ? '<button class="listen" id="mic" style="margin:0">🎤 Кажи</button>' : ''}
+      <button class="listen" id="reveal" style="margin:0;background:var(--sun);color:#23306B">👀 Покажи</button>
+    </div>
+    <div class="row" id="after" hidden>
+      <button class="small-btn" id="hear">🔊 Чуй пак</button>
+      <button class="small-btn" id="gotit">✅ Казах го!</button>
+      <button class="small-btn" id="skip">Следваща ▶</button>
+    </div>
+    <div class="hint" id="hint">${SR ? 'Натисни 🎤 и кажи думата на английски.' : 'Кажи думата на глас, после натисни 👀.'}</div>`;
+  const hint = document.getElementById('hint');
+  timer = setTimeout(() => speak(null, `Как е ${it[2]} на английски?`), 350);
+  const win = () => {
+    if (s.locked) return; s.locked = true; addStar();
+    const card = app.querySelector('.say-card'); card.classList.add('right'); burst(card);
+    document.getElementById('answer').hidden = false;
+    hint.textContent = `${it[1]}! ${pick(PRAISE_BG)}`;
+    speak(`${it[1]}! ${pick(PRAISE)}`, pick(PRAISE_BG));
+    timer = setTimeout(() => { s.round++; nextSay(); }, 2600);
+  };
+  const reveal = () => {
+    document.getElementById('answer').hidden = false;
+    document.getElementById('after').hidden = false;
+    hint.textContent = 'Кажи го и ти на глас!';
+    speak(it[1], null);
+  };
+  document.getElementById('reveal').onclick = reveal;
+  document.getElementById('hear').onclick = () => speak(it[1], null);
+  document.getElementById('gotit').onclick = win;
+  document.getElementById('skip').onclick = () => { if (!s.locked){ s.round++; go(nextSay); } };
+  const mic = document.getElementById('mic');
+  if (mic) mic.onclick = () => {
+    if (s.locked) return;
+    let rec;
+    try { rec = new SR(); } catch(e){ mic.remove(); hint.textContent = 'Микрофонът не работи тук. Кажи думата и натисни 👀.'; return; }
+    rec.lang = 'en-US'; rec.maxAlternatives = 5; rec.interimResults = false;
+    hush();
+    mic.textContent = '👂 Слушам…'; mic.disabled = true;
+    let heard = false;
+    rec.onresult = e => {
+      heard = true;
+      const target = norm(it[1]);
+      const alts = Array.from(e.results[0]).map(a => norm(a.transcript));
+      const ok = alts.some(a => a === target || (' ' + a + ' ').includes(' ' + target + ' ') || (target.length > 4 && a.replace(/ /g,'') === target.replace(/ /g,'')));
+      if (ok) win();
+      else {
+        s.tries++;
+        hint.textContent = s.tries >= 2 ? 'Почти! Натисни 👀 и чуй как се казва.' : 'Почти! Опитай пак 🎤';
+        speak('Try again!', 'Опитай пак!');
+      }
+    };
+    rec.onerror = ev => {
+      if (ev.error === 'not-allowed' || ev.error === 'service-not-allowed'){
+        mic.remove(); hint.textContent = 'Микрофонът не е разрешен. Кажи думата на глас и натисни 👀.';
+      } else if (!heard) hint.textContent = 'Не те чух. Опитай пак 🎤';
+    };
+    rec.onend = () => { if (document.body.contains(mic)){ mic.textContent = '🎤 Кажи'; mic.disabled = false; } };
+    try { rec.start(); } catch(e){ mic.textContent = '🎤 Кажи'; mic.disabled = false; }
+  };
+}
+
+/* ---------- Sophie says (commands) ---------- */
+const COMMANDS = [
+  ['🦘','Jump!','Скочи!'],['🔄','Turn around!','Завърти се!'],['👏','Clap your hands!','Плесни с ръчички!'],
+  ['👃','Touch your nose!','Пипни си носа!'],['🪑','Sit down!','Седни!'],['🧍','Stand up!','Стани!'],
+  ['👋','Wave your hand!','Махни с ръчичка!'],['💃','Dance!','Танцувай!'],['🙌','Hands up!','Ръцете горе!'],
+  ['🦶','Stamp your feet!','Тропни с крачета!'],['👂','Touch your ears!','Пипни си ушите!'],['😉','Close your eyes!','Затвори очи!'],
+  ['🐸','Jump like a frog!','Скачай като жабка!'],['🦁','Roar like a lion!','Ревни като лъв!'],['🐦','Fly like a bird!','Летѝ като птичка!'],
+  ['🤫','Be quiet!','Тихо!'],['😄','Smile!','Усмихни се!'],['🏃','Run!','Тичай!']
+];
+function startSophie(){
+  state = {screen:'sophie', round:0, total:8, order: shuffle(COMMANDS).slice(0,8)};
+  backBtn.hidden = false;
+  nextSophie();
+}
+function nextSophie(){
+  const s = state;
+  if (s.round >= s.total) return finish(startSophie);
+  const c = s.order[s.round]; s.locked = false;
+  app.innerHTML = `
+    ${dots(s.round, s.total)}
+    <div class="owl-wrap"><button class="owl" id="owl" aria-label="Софи казва"><span class="o3"></span></button><div class="bubble">Sophie says…</div></div>
+    <div class="clinic say-card">
+      <div class="say-pic cmd-pic">${c[0]}</div>
+      <div class="says">${c[1]}<span class="bgt" id="bgt" hidden>${c[2]}</span></div>
+    </div>
+    <div class="row">
+      <button class="small-btn" id="again">🔊 Чуй пак</button>
+      <button class="small-btn" id="what">❓ Какво значи?</button>
+    </div>
+    <div style="margin-top:20px"><button class="big c3" id="done" style="margin:0 auto"><span class="e">✅</span><span>Направих го!</span></button></div>
+    <div class="hint" id="hint"></div>`;
+  const say = () => speak('Sophie says: ' + c[1], null);
+  timer = setTimeout(say, 350);
+  document.getElementById('owl').onclick = say;
+  document.getElementById('again').onclick = say;
+  document.getElementById('what').onclick = () => { document.getElementById('bgt').hidden = false; speak(null, c[2]); };
+  document.getElementById('done').onclick = () => {
+    if (s.locked) return; s.locked = true; addStar();
+    const card = app.querySelector('.say-card'); card.classList.add('right'); burst(card);
+    document.getElementById('bgt').hidden = false;
+    document.getElementById('hint').textContent = pick(PRAISE_BG);
+    speak(pick(PRAISE), pick(PRAISE_BG));
+    timer = setTimeout(() => { s.round++; nextSophie(); }, 2200);
+  };
+}
+
+/* ---------- Math lessons ---------- */
+const SHAPES = [
+  ['circle','кръг','кръга','<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FF5C8A"/></svg>'],
+  ['square','квадрат','квадрата','<svg viewBox="0 0 100 100"><rect x="12" y="12" width="76" height="76" rx="4" fill="#1E88E5"/></svg>'],
+  ['triangle','триъгълник','триъгълника','<svg viewBox="0 0 100 100"><polygon points="50,10 92,88 8,88" fill="#43A047"/></svg>'],
+  ['rectangle','правоъгълник','правоъгълника','<svg viewBox="0 0 100 100"><rect x="6" y="26" width="88" height="48" rx="4" fill="#FB8C00"/></svg>'],
+  ['star','звезда','звездата','<svg viewBox="0 0 100 100"><polygon points="50,6 62,38 96,38 68,58 79,92 50,72 21,92 32,58 4,38 38,38" fill="#FDD835"/></svg>'],
+  ['heart','сърце','сърцето','<svg viewBox="0 0 100 100"><path d="M50 88 C10 60 4 36 20 22 C34 10 48 18 50 30 C52 18 66 10 80 22 C96 36 90 60 50 88Z" fill="#E53935"/></svg>'],
+  ['oval','овал','овала','<svg viewBox="0 0 100 100"><ellipse cx="50" cy="50" rx="44" ry="28" fill="#8E24AA"/></svg>'],
+  ['diamond','ромб','ромба','<svg viewBox="0 0 100 100"><polygon points="50,6 90,50 50,94 10,50" fill="#00ACC1"/></svg>']
+];
+const MATH_ITEMS = ['🍎','🍓','🐥','🎈','⭐','🍪','🐟','🌸','🧁','🐞'];
+const N = n => NUMS[n-1];
+const numOpts = (ans, max) => shuffle([ans, ...shuffle(Array.from({length:max}, (_, i) => i + 1).filter(x => x !== ans)).slice(0,3)]).sort((a,b) => a - b);
+const row = (emoji, n, cls = '') => Array.from({length:n}, () => `<button class="thing ${cls}" aria-label="брой">${emoji}</button>`).join('');
+
+const LESSONS = {
+  add:{icon:'➕', name:'Събиране', sub:'Plus', cls:'c1',
+    teachBg:'Събиране значи да сложим всичко заедно. Две ябълки и още една ябълка правят три ябълки. На английски плюс е „plus“.',
+    teachEn:'One plus two is three.',
+    example:`<div class="eq"><span class="grp">🍎🍎</span><span class="sign">+</span><span class="grp">🍎</span><span class="sign">=</span><span class="grp">🍎🍎🍎</span></div><div class="eqtext">2 + 1 = 3</div>`,
+    exEn:'Two plus one is three.', exBg:'Две плюс едно е три.',
+    make(){
+      const a = 1 + Math.floor(Math.random()*5), b = 1 + Math.floor(Math.random()*5), e = pick(MATH_ITEMS);
+      return {ans:a+b, opts:numOpts(a+b, 10), count:true,
+        html:`<div class="eq"><span class="grp">${row(e,a)}</span><span class="sign">+</span><span class="grp">${row(e,b)}</span></div><div class="eqtext">${a} + ${b} = ?</div>`,
+        askEn:`${N(a)[0]} plus ${N(b)[0]}?`, askBg:`${N(a)[1]} плюс ${N(b)[1]}?`,
+        winEn:`${N(a)[0]} plus ${N(b)[0]} is ${N(a+b)[0]}!`, winBg:`${N(a)[1]} плюс ${N(b)[1]} е ${N(a+b)[1]}!`};
+    }},
+  sub:{icon:'➖', name:'Изваждане', sub:'Minus', cls:'c2',
+    teachBg:'Изваждане значи някои неща да си отидат. Имаме три балона, един отлита, остават два. На английски минус е „minus“.',
+    teachEn:'Three minus one is two.',
+    example:`<div class="eq"><span class="grp">🎈🎈<span class="gone-ex">🎈</span></span></div><div class="eqtext">3 − 1 = 2</div>`,
+    exEn:'Three minus one is two.', exBg:'Три минус едно е две.',
+    make(){
+      const a = 2 + Math.floor(Math.random()*8), b = 1 + Math.floor(Math.random()*(a-1)), e = pick(MATH_ITEMS);
+      return {ans:a-b, opts:numOpts(a-b, 9), count:true,
+        html:`<div class="eq"><span class="grp">${row(e,a-b)}${row(e,b,'gone')}</span></div><div class="eqtext">${a} − ${b} = ?</div><p class="sub" style="margin:6px 0 0">Зачеркнатите си отиват. Колко остават?</p>`,
+        askEn:`${N(a)[0]} minus ${N(b)[0]}?`, askBg:`${N(a)[1]} минус ${N(b)[1]}?`,
+        winEn:`${N(a)[0]} minus ${N(b)[0]} is ${N(a-b)[0]}!`, winBg:`${N(a)[1]} минус ${N(b)[1]} е ${N(a-b)[1]}!`};
+    }},
+  more:{icon:'⚖️', name:'Повече или по-малко', sub:'More or fewer', cls:'c3',
+    teachBg:'Сравняваме две кошнички. Където нещата са повече, там е „more“. Където са по-малко, там е „fewer“.',
+    teachEn:'More. Fewer.',
+    example:`<div class="cmp"><div class="bask">🍓🍓🍓🍓<b>more</b><small>повече</small></div><div class="bask">🍓🍓<b>fewer</b><small>по-малко</small></div></div>`,
+    exEn:'Four is more. Two is fewer.', exBg:'Четири е повече. Две е по-малко.',
+    make(){
+      let a = 1 + Math.floor(Math.random()*9), b = 1 + Math.floor(Math.random()*9);
+      while (a === b) b = 1 + Math.floor(Math.random()*9);
+      const more = Math.random() < 0.6, e = pick(MATH_ITEMS);
+      const ans = more ? (a > b ? 0 : 1) : (a < b ? 0 : 1);
+      return {ans, baskets:[a,b], emoji:e,
+        askEn: more ? 'Which has more?' : 'Which has fewer?', askBg: more ? 'Къде има повече?' : 'Къде има по-малко?',
+        title: more ? 'Къде има повече? 👆' : 'Къде има по-малко? 👆',
+        winEn: more ? `${N(Math.max(a,b))[0]} is more than ${N(Math.min(a,b))[0]}!` : `${N(Math.min(a,b))[0]} is fewer than ${N(Math.max(a,b))[0]}!`,
+        winBg: more ? `${N(Math.max(a,b))[1]} е повече от ${N(Math.min(a,b))[1]}!` : `${N(Math.min(a,b))[1]} е по-малко от ${N(Math.max(a,b))[1]}!`};
+    }},
+  shapes:{icon:'🔷', name:'Фигури', sub:'Shapes', cls:'c4', shapes:true,
+    teachBg:'Фигурите са навсякъде около нас. Докосни всяка фигура и чуй името ѝ на английски.',
+    teachEn:'Circle, square, triangle, star!',
+    make(){
+      const opts = shuffle(SHAPES).slice(0,4), t = pick(opts);
+      return {ans:SHAPES.indexOf(t), shapeOpts:opts.map(s => SHAPES.indexOf(s)),
+        askEn:`Find the ${t[0]}!`, askBg:`Намери ${t[2]}!`,
+        winEn:`${t[0]}!`, winBg:`${t[1]}!`};
+    }},
+  pattern:{icon:'🔁', name:'Какво следва?', sub:'Patterns', cls:'c5',
+    teachBg:'Някои неща се повтарят: ябълка, банан, ябълка, банан. Какво идва след това? Пак ябълка!',
+    teachEn:'Apple, banana, apple, banana… apple!',
+    example:`<div class="pat">🍎🍌🍎🍌<span class="q">🍎</span></div>`,
+    exEn:'Apple, banana, apple, banana, apple!', exBg:'Ябълка, банан, ябълка, банан, ябълка!',
+    make(){
+      const pool = shuffle(['🍎','🍌','🍓','⭐','🌙','🐶','🐱','🔴','🔵','🟡','🌸','🚗']);
+      const kinds = [[0,1],[0,1,2],[0,0,1],[0,1,1]];
+      const k = pick(kinds), len = k.length === 2 ? 5 : 6;
+      const seq = Array.from({length:len+1}, (_, i) => pool[k[i % k.length]]);
+      const ans = seq[len];
+      const opts = shuffle([...new Set([ans, pool[0], pool[1], pool[2], pool[3]])]).slice(0,3);
+      if (!opts.includes(ans)) opts[0] = ans;
+      return {ans, patOpts:shuffle(opts), seq:seq.slice(0,len),
+        askEn:'What comes next?', askBg:'Какво следва?',
+        winEn:'Yes! That comes next!', winBg:'Да! Точно това следва!'};
+    }}
+};
+
+function mathMenu(){
+  state = {screen:'mathmenu'}; backBtn.hidden = false;
+  app.innerHTML = `
+    <div class="owl-wrap">
+      <button class="owl" id="owl" aria-label="Совичката Софи"><span class="o3"></span></button>
+      <div class="bubble">Let's do math!</div>
+    </div>
+    <h2>Уроци по математика</h2>
+    <p class="sub">Избери урок. Софи първо ще ти обясни, после ще играем.</p>
+    <div class="cats">
+      ${Object.entries(LESSONS).map(([k,l]) => `<button class="big ${l.cls}" data-l="${k}"><span class="e">${l.icon}</span>${l.name}<small>${l.sub}</small></button>`).join('')}
+    </div>`;
+  document.getElementById('owl').onclick = () => speak("Let's do math!", 'Хайде да смятаме!');
+  app.querySelectorAll('[data-l]').forEach(b => b.onclick = () => go(() => mathLesson(b.dataset.l)));
+}
+
+function mathLesson(key){
+  const L = LESSONS[key];
+  state = {screen:'math', key}; backBtn.hidden = false;
+  const body = L.shapes
+    ? `<div class="grid">${SHAPES.map((s,i) => `<button class="card" data-i="${i}" aria-label="${s[0]}"><span class="pic shape">${s[3]}</span><span class="en">${s[0]}</span><span class="bg">${s[1]}</span></button>`).join('')}</div>`
+    : `<div class="clinic lesson-ex" id="ex">${L.example}</div><button class="listen" id="exSay">🔊 Чуй примера</button>`;
+  app.innerHTML = `
+    <h2>${L.icon} ${L.name}</h2>
+    <div class="owl-wrap teach">
+      <button class="owl" id="owl" aria-label="Чуй обяснението"><span class="o3"></span></button>
+      <div class="bubble">${L.teachBg}</div>
+    </div>
+    ${body}
+    <div style="margin-top:22px"><button class="big c3" id="start" style="margin:0 auto"><span class="e">▶️</span><span>Да опитаме!<small>6 задачки</small></span></button></div>`;
+  const explain = () => speak(L.teachEn, L.teachBg);
+  timer = setTimeout(explain, 350);
+  document.getElementById('owl').onclick = explain;
+  if (L.shapes){
+    app.querySelectorAll('.card').forEach(b => b.onclick = () => {
+      const s = SHAPES[b.dataset.i]; speak(s[0], s[1]);
+      b.classList.remove('said'); void b.offsetWidth; b.classList.add('said');
+    });
+  } else {
+    document.getElementById('exSay').onclick = () => {
+      speak(L.exEn, L.exBg);
+      const ex = document.getElementById('ex'); ex.classList.remove('said'); void ex.offsetWidth; ex.classList.add('said');
+    };
+  }
+  document.getElementById('start').onclick = () => go(() => startMath(key));
+}
+
+function startMath(key){
+  state = {screen:'math', key, round:0, total:6};
+  backBtn.hidden = false;
+  nextMath();
+}
+function nextMath(){
+  const s = state, L = LESSONS[s.key];
+  if (s.round >= s.total){ finish(() => startMath(s.key)); state.back = 'math'; return; }
+  const p = s.p = L.make(); s.locked = false;
+  let main = '', choices = '';
+  if (p.baskets){
+    main = `<div class="cmp">${p.baskets.map((n,i) => `<button class="bask pickable" data-c="${i}" aria-label="кошничка ${i+1}">${p.emoji.repeat(n)}</button>`).join('')}</div>`;
+  } else if (p.shapeOpts){
+    choices = `<div class="opts four">${p.shapeOpts.map(i => `<button class="opt shape" data-c="${i}" aria-label="фигура">${SHAPES[i][3]}</button>`).join('')}</div>`;
+  } else if (p.seq){
+    main = `<div class="clinic"><div class="pat">${p.seq.join('')}<span class="q">?</span></div></div>`;
+    choices = `<div class="opts">${p.patOpts.map(o => `<button class="opt" data-c="${o}">${o}</button>`).join('')}</div>`;
+  } else {
+    main = `<div class="clinic">${p.html}</div>`;
+    choices = `<div class="opts four nums">${p.opts.map(n => `<button class="opt" data-c="${n}">${n}<small>${N(n)[0]}</small></button>`).join('')}</div>`;
+  }
+  app.innerHTML = `
+    ${dots(s.round, s.total)}
+    <h2>${p.title || L.icon + ' ' + L.name}</h2>
+    <button class="listen" id="listen">🔊 Чуй пак</button>
+    ${main}${choices}
+    <div class="hint" id="hint"></div>`;
+  const ask = () => speak(p.askEn, p.askBg);
+  document.getElementById('listen').onclick = ask;
+  timer = setTimeout(ask, 350);
+  if (p.count){
+    let c = 0;
+    app.querySelectorAll('.thing:not(.gone)').forEach(t => t.onclick = () => {
+      if (t.dataset.c){ speak(N(+t.dataset.c)[0], N(+t.dataset.c)[1]); return; }
+      c++; t.dataset.c = c; t.classList.add('counted');
+      t.insertAdjacentHTML('beforeend', `<span class="n">${c}</span>`);
+      speak(N(c)[0], N(c)[1]);
+    });
+  }
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => {
+    if (s.locked) return;
+    const v = b.dataset.c, hint = document.getElementById('hint');
+    if (String(p.ans) === v){
+      s.locked = true; addStar();
+      b.classList.add('right'); burst(b);
+      hint.textContent = `${p.winBg.charAt(0).toUpperCase() + p.winBg.slice(1)} ${pick(PRAISE_BG)}`;
+      speak(`${p.winEn} ${pick(PRAISE)}`, `${p.winBg} ${pick(PRAISE_BG)}`);
+      timer = setTimeout(() => { s.round++; nextMath(); }, 2600);
+    } else {
+      b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
+      hint.textContent = p.count ? 'Опитай пак! Преброй с пръстче 👆' : 'Опитай пак! 💪';
+      speak('Try again! ' + p.askEn, 'Опитай пак!');
+    }
+  });
+}
+
+/* ---------- Finish ---------- */
+function finish(again){
+  state = {screen:'finish'}; backBtn.hidden = false;
+  app.innerHTML = `
+    <div class="trophy" aria-hidden="true">🏆</div>
+    <h1>Браво, Лора!</h1>
+    <p class="sub">Спечели нови звездички:</p>
+    <div class="won">⭐⭐⭐⭐⭐⭐</div>
+    <div class="menu">
+      <button class="big c1" id="again"><span class="e">🔁</span><span>Играй пак</span></button>
+      <button class="big c3" id="home"><span class="e">🏠</span><span>Към началото</span></button>
+    </div>`;
+  burst(app.querySelector('.trophy'));
+  speak('Great job, Lora! You are a star!', 'Браво, Лора! Ти си звезда!');
+  document.getElementById('again').onclick = () => go(again);
+  document.getElementById('home').onclick = () => go(home);
+}
+
+backBtn.onclick = () => {
+  hush();
+  const s = state;
+  if (s.back === 'doctor' || s.screen === 'doctor') go(doctorHub);
+  else if (s.screen === 'learn' || s.screen === 'quiz' || s.screen === 'say') go(() => chooseCat(s.mode));
+  else if (s.screen === 'math' || s.back === 'math') go(mathMenu);
+  else go(home);
+};
+
+home();
+</script>
+</body>
+</html>
+
+</body></html>
