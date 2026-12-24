@@ -1,17 +1,18 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <!DOCTYPE html>
 <html lang="bg">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Игра за деца: английски думи, математика, доктор Лора и 3D зоопарк.">
-<meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#E6F6FF">
+<title>Лора учи английски – безплатна игра за деца</title>
+<meta name="description" content="Безплатна детска игра за учене на английски: думи с картинки и звук, числа, смятане, игра на доктор и 3D зоопарк с животни. С български превод.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Лора учи английски – игра за деца">
+<meta property="og:description" content="Безплатна детска игра за учене на английски: думи с картинки и звук, числа, смятане, игра на доктор и 3D зоопарк с животни. С български превод.">
 <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<title>Лора учи английски</title>
-<meta name="claude:search" content="Детска игра за учене на английски думи с български превод. Детето слуша и намира картинки, брои, смята, лекува животни като доктор, казва думи на глас и разглежда 3D зоопарк с анимационни животни. Ярки цветове, големи бутони, сова водач и звездички за награда. English learning game for kids, vocabulary, 3D zoo.">
+<meta name="theme-color" content="#a9d9fb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
@@ -490,7 +491,7 @@ function loadClips(){
   if (clipsLoading) return clipsLoading;
   const PARTS = {"en": 2, "bg": 3};
   const part = (lang, i) => fetch(`audio-${lang}-${i}.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}));
-  const get = lang => Promise.all(Array.from({length:PARTS[lang]}, (_, i) => part(lang, i + 1))).then(js => { CLIPS[lang] = Object.assign({}, ...js); });
+  const get = lang => Promise.all(Array.from({length:PARTS[lang]}, (_, i) => part(lang, i + 1))).then(a => { CLIPS[lang] = Object.assign({}, ...a); });
   return (clipsLoading = Promise.all([get('en'), get('bg')]));
 }
 function unlockAudio(){
@@ -1776,5 +1777,3 @@ home();
 </script>
 </body>
 </html>
-
-</body></html>
