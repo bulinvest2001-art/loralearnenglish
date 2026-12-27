@@ -6,7 +6,11 @@
 <title>Лора учи английски – безплатна игра за деца</title>
 <meta name="description" content="Безплатна детска игра за учене на английски: думи с картинки и звук, числа, смятане, игра на доктор и 3D зоопарк с животни. С български превод.">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://loralearnenglish.netlify.app/">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://loralearnenglish.netlify.app/">
+<meta property="og:image" content="https://loralearnenglish.netlify.app/icon-512.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Лора учи английски", "url": "https://loralearnenglish.netlify.app/", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "inLanguage": ["bg", "en"], "isAccessibleForFree": true, "description": "Безплатна детска игра за учене на английски с картинки, звук и български превод.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
 <meta property="og:title" content="Лора учи английски – игра за деца">
 <meta property="og:description" content="Безплатна детска игра за учене на английски: думи с картинки и звук, числа, смятане, игра на доктор и 3D зоопарк с животни. С български превод.">
 <link rel="manifest" href="manifest.json">
@@ -62,6 +66,12 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 }
 .stars.pop{animation:pop .5s}
 
+.parents{max-width:760px;margin:0 auto;padding:24px 20px 56px;color:var(--muted);font-weight:700;font-size:1rem;line-height:1.55;text-align:left;user-select:text}
+.parents[hidden]{display:none}
+.parents h2{color:var(--ink);font-size:1.3rem;margin:0 0 8px}
+.parents h3{color:var(--ink);font-size:1.05rem;margin:18px 0 4px}
+.parents p{margin:0 0 8px}
+.parents ul{margin:0;padding-left:20px}
 main{max-width:760px;margin:0 auto;padding:8px 16px 40px;text-align:center}
 h1{font-size:clamp(2rem,7vw,3.2rem);font-weight:900;line-height:1.05;margin:4px 0 6px;letter-spacing:-.01em}
 h2{font-size:clamp(1.5rem,5vw,2.1rem);font-weight:900;margin:8px 0 4px}
@@ -303,6 +313,21 @@ body.quake main{animation:quake .6s ease-in-out}
   <div class="stars" id="stars" aria-live="polite">⭐ 0</div>
 </header>
 <main id="app"></main>
+<footer class="parents" id="parents">
+<h2>За родителите: английски за деца с игра</h2>
+<p>„Лора учи английски“ е безплатна онлайн игра, с която децата учат първите си английски думи. Всяка дума има картинка, произношение на английски и превод на български, затова е подходяща и за деца, които още не четат.</p>
+<h3>Какво има в играта</h3>
+<ul>
+<li><b>Английски думи с картинки и звук:</b> животни, плодове и зеленчуци, цветове, храна, дрехи, части на тялото, семейство, превозни средства, времето, чувства, морето, училище и Коледа.</li>
+<li><b>Чуй и намери:</b> детето чува дума на английски и избира картинката.</li>
+<li><b>Числа и математика:</b> броене на английски, събиране, изваждане и фигури.</li>
+<li><b>Доктор Лора:</b> детето лекува животни и учи думи от болницата.</li>
+<li><b>3D зоопарк:</b> анимирани животни с имената им на английски.</li>
+<li><b>Кажи на английски и Софи казва:</b> упражнения за говорене и движение.</li>
+</ul>
+<h3>Как се играе</h3>
+<p>Играта се отваря в браузъра на телефон, таблет или компютър. Няма инсталиране, регистрация или реклами.</p>
+</footer>
 
 <script>
 const CATS = {
@@ -621,7 +646,7 @@ function burst(el, extra){
   }
 }
 let cleanup = null;
-function go(fn){ clearTimeout(timer); if (cleanup){ try{ cleanup(); }catch(e){} cleanup = null; } fn(); window.scrollTo(0,0); }
+function go(fn){ clearTimeout(timer); if (cleanup){ try{ cleanup(); }catch(e){} cleanup = null; } fn(); document.getElementById('parents').hidden = fn !== home; window.scrollTo(0,0); }
 
 /* ---------- Screens ---------- */
 function home(){
